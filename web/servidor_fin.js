@@ -49,7 +49,9 @@ function datosEnlace(url, coleccion) {
 /* El tema lo propone Gemini aparte, para que los datos del enlace salgan al momento */
 function temaEnlace(titulo, canal, descripcion) {
   var temas = leer_(hoja_('Temas')).filter(function (t) { return t.ambito === 'general'; }).map(function (t) { return t.nombre; });
-  return ayudante_('trading_tema', { titulo: titulo, canal: canal, descripcion: String(descripcion || '').slice(0, 1500), temas: temas }, 60000);
+  // si Gemini no contesta a tiempo, sin tema y sin avisos (es solo una sugerencia)
+  return ayudante_('trading_tema', { titulo: titulo, canal: canal, descripcion: String(descripcion || '').slice(0, 1500), temas: temas }, 60000)
+    .catch(function () { return { tema: '', invitado: '' }; });
 }
 function resumirConIA(episodioId, prompt, transcripcion) {
   var e = leer_(hoja_('Episodios')).find(function (x) { return String(x.id) === String(episodioId); });
