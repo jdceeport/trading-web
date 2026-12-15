@@ -425,7 +425,7 @@ function datosEnlace(url, coleccion) {
 function temaEnlace(titulo, canal, descripcion) {
   var temas = leer_(hoja_('Temas')).filter(function (t) { return t.ambito === 'general'; }).map(function (t) { return t.nombre; });
   // si Gemini no contesta a tiempo, sin tema y sin avisos (es solo una sugerencia)
-  return ayudante_('trading_tema', { titulo: titulo, canal: canal, descripcion: String(descripcion || '').slice(0, 1500), temas: temas }, 60000)
+  return ayudante_('trading_tema', { titulo: titulo, canal: canal, descripcion: String(descripcion || '').slice(0, 1500), temas: temas }, 200000)
     .catch(function () { return { tema: '', invitado: '' }; });
 }
 function resumirConIA(episodioId, prompt, transcripcion) {
