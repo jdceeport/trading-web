@@ -419,7 +419,12 @@ function guardarClaveGemini(clave) {
 }
 function datosEnlace(url, coleccion) {
   var temas = leer_(hoja_('Temas')).filter(function (t) { return t.ambito === 'general'; }).map(function (t) { return t.nombre; });
-  return ayudante_('trading_enlace', { url: url, coleccion: coleccion, temas: temas }, 120000).then(function (x) { return x.datos; });
+  return ayudante_('trading_enlace', { url: url, coleccion: coleccion, temas: temas, sinTema: true }, 90000).then(function (x) { return x.datos; });
+}
+/* El tema lo propone Gemini aparte, para que los datos del enlace salgan al momento */
+function temaEnlace(titulo, canal, descripcion) {
+  var temas = leer_(hoja_('Temas')).filter(function (t) { return t.ambito === 'general'; }).map(function (t) { return t.nombre; });
+  return ayudante_('trading_tema', { titulo: titulo, canal: canal, descripcion: String(descripcion || '').slice(0, 1500), temas: temas }, 60000);
 }
 function resumirConIA(episodioId, prompt, transcripcion) {
   var e = leer_(hoja_('Episodios')).find(function (x) { return String(x.id) === String(episodioId); });
@@ -509,7 +514,7 @@ function enviar_() {
 
 /* ---------------- Lo que la página puede pedir ---------------- */
 var DATOS_ = { getData: getData, guardar: guardar, guardarLote: guardarLote, borrar: borrar, importarOperaciones: importarOperaciones, importarApuntes: importarApuntes, usarPrompt: usarPrompt, setup: setup };
-var FUERA_ = { datosEnlace: datosEnlace, resumirConIA: resumirConIA, guardarClaveGemini: guardarClaveGemini, imagenDeUrl: imagenDeUrl, subirImagen: subirImagen, subirArchivo: subirArchivo };
+var FUERA_ = { datosEnlace: datosEnlace, temaEnlace: temaEnlace, resumirConIA: resumirConIA, guardarClaveGemini: guardarClaveGemini, imagenDeUrl: imagenDeUrl, subirImagen: subirImagen, subirArchivo: subirArchivo };
 var COLA_ = Promise.resolve();
 function listo_() { return (!CARGADO_ || VIEJO_) ? cargar_() : Promise.resolve(); }
 function llamar(fn, args) {

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script>/*build:1797354533*/(function(){try{var B="1797354533";fetch(location.pathname,{cache:"no-cache"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*build:(\d+)\*\//);if(m&&m[1]!==B&&sessionStorage.getItem("tr_rec")!==m[1]){sessionStorage.setItem("tr_rec",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<script>/*build:1797356169*/(function(){try{var B="1797356169";fetch(location.pathname,{cache:"no-cache"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*build:(\d+)\*\//);if(m&&m[1]!==B&&sessionStorage.getItem("tr_rec")!==m[1]){sessionStorage.setItem("tr_rec",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>Mi Trading</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
@@ -15,8 +15,8 @@
 .entrada .sec{background:none;border:1px solid #e7e5df;border-radius:10px;padding:8px 14px;cursor:pointer}
 </style>
 <script src="supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"></script>
-<script src="servidor.js?v=df6af0f2"></script>
-<script src="arranque.js?v=df6af0f2"></script>
+<script src="servidor.js?v=8ab74e0f"></script>
+<script src="arranque.js?v=8ab74e0f"></script>
 <style>
 :root{--bg:#f6f5f2;--card:#fff;--tx:#1c1c1e;--mut:#6b6b70;--bd:#e7e5df;--ac:#6d4aff;--ac2:#ede9ff;--ok:#10b981;--da:#ef4444;--dk:#1c1c1e}
 *{box-sizing:border-box}
@@ -533,7 +533,7 @@ function formEpisodio(k, id, padre) {
   const padres = datos(k);
   const pAct = padres.find(p => p.id === (e ? e.padre_id : padre));
   const campos = [{ k: 'url', l: '\ud83d\udd17 Enlace del ' + c.hijos.uno + ' (p\u00e9galo y se rellena solo)', full: 1, boton: ['\u2728 Rellenar', `rellenarEnlace('${k}')`], onch: `rellenarEnlace('${k}')`, ph: 'YouTube, podcast, artículo…', html: '<div id="prevEnlace"></div>' },
-    { k: 'padre', l: 'Trader o canal', req: 1, list: padres.map(p => p.nombre), d: pAct ? pAct.nombre : '' },
+    { k: 'padre', l: 'Trader o canal (opcional)', list: padres.map(p => p.nombre), d: pAct ? pAct.nombre : '' },
     { k: 'tema', l: 'Tema', list: temas('general') },
     { k: 'titulo', l: 'T\u00edtulo del ' + c.hijos.uno, req: 1, full: 1 }];
   campos.push({ k: 'invitado', l: 'Invitado / ponente' });
@@ -542,7 +542,7 @@ function formEpisodio(k, id, padre) {
     { k: 'valoracion', l: 'Valoraci\u00f3n', t: 'select', o: VAL }, { k: 'descripcion', l: 'Descripci\u00f3n', t: 'textarea' });
   if (!e && D.tieneClave) campos.push({ k: 'auto', l: '', t: 'check', d: true, txt: '✨ Hacer el resumen con Gemini al guardar (vídeos de YouTube)', full: 1 });
   formulario(e ? 'Editar ' + c.hijos.uno : 'Nuevo ' + c.hijos.uno, campos, Object.assign({ padre: pAct ? pAct.nombre : '' }, e || {}), async o => {
-    const nom = o.padre.trim(); delete o.padre;
+    const nom = String(o.padre || '').trim() || 'Sin canal'; delete o.padre;
     const auto = o.auto; delete o.auto;
     let p = padres.find(x => String(x.nombre).toLowerCase() === nom.toLowerCase());
     if (!p) p = await api('guardar', c.hoja, { nombre: nom, estado: 'Siguiendo', tipo: /youtu/i.test(o.url || '') ? 'Canal YouTube' : 'Trader', creado: D.hoy });
@@ -578,7 +578,7 @@ async function rellenarEnlace(k) {
   const u = $('#f_url') ? $('#f_url').value.trim() : '';
   if (!u || u === RELL) return;
   RELL = u;
-  $('#prevEnlace').innerHTML = `<div class="mut" style="margin-top:6px">\u23f3 Leyendo el enlace${D.tieneClave ? ' y pidiendo el tema a Gemini' : ''}\u2026</div>`;
+  $('#prevEnlace').innerHTML = `<div class="mut" style="margin-top:6px">\u23f3 Leyendo el enlace\u2026</div>`;
   let d;
   try { d = await api('datosEnlace', u, k); } catch (e) { $('#prevEnlace').innerHTML = '<div class="mut">No he podido leer el enlace.</div>'; RELL = ''; return; }
   if (!$('#f_url')) return;
@@ -589,6 +589,19 @@ async function rellenarEnlace(k) {
   const nuevoCanal = d.canal && !datos(k).some(p => String(p.nombre).toLowerCase() === String(d.canal).toLowerCase());
   $('#prevEnlace').innerHTML = `<div class="row" style="margin-top:8px;flex-wrap:nowrap;align-items:flex-start">${d.miniatura ? `<img src="${esc(d.miniatura)}" style="width:110px;border-radius:8px;flex:0 0 auto" onerror="this.remove()">` : ''}
     <div class="mut">${d.titulo ? '\u2705 Datos rellenados.' : '\u26a0\ufe0f No he sacado casi nada de ese enlace: rell\u00e9nalo a mano.'}${diagHTML(d)}${nuevoCanal ? `<br>Se creará el canal <b>${esc(d.canal)}</b>.` : ''}${d.tema ? `<br>Tema propuesto: <b>${esc(d.tema)}</b>` : ''}${d.avisoIA ? '<br>\u26a0\ufe0f ' + esc(d.avisoIA) : ''}</div></div>`;
+  temaDespues(d, u, true);
+}
+function temaDespues(d, u, conInvitado) {
+  if (!D.tieneClave || !d.titulo) return;
+  const p = $('#prevEnlace'); if (!p) return;
+  const caja = document.createElement('div'); caja.className = 'mut'; caja.id = 'temaIA'; caja.style.marginTop = '4px';
+  caja.textContent = '\u23f3 Gemini est\u00e1 proponiendo el tema\u2026'; p.appendChild(caja);
+  api('temaEnlace', d.titulo, d.canal || '', d.descripcion || '').then(t => {
+    if (!$('#f_url') || $('#f_url').value.trim() !== u) return;
+    const el = $('#f_tema'); if (el && t.tema && !el.value.trim()) el.value = t.tema;
+    const iv = $('#f_invitado'); if (conInvitado && iv && t.invitado && !iv.value.trim()) iv.value = t.invitado;
+    const c = $('#temaIA'); if (c) c.innerHTML = t.tema ? 'Tema propuesto: <b>' + esc(t.tema) + '</b>' : '\u26a0\ufe0f Gemini no ha propuesto tema ahora: ponlo t\u00fa si quieres.';
+  }).catch(() => { const c = $('#temaIA'); if (c) c.textContent = '\u26a0\ufe0f Gemini no ha propuesto tema ahora: ponlo t\u00fa si quieres.'; });
 }
 function diagHTML(d) {
   const L = d.diag || []; if (!L.length) return '';
@@ -609,7 +622,7 @@ async function rellenarCanal(k) {
     .replace(/^\s*(Spotify|iVoox|YouTube|Apple Podcasts|Podimo)\s*[\u2013\u2014\-:|]\s*/i, '')
     .replace(/\s*[|\u00b7\u2013\u2014\-]\s*(Podcast\s+(on|en)\s+\S+.*|Escuchar.*|YouTube|Spotify|iVoox|Apple Podcasts|Podimo|Podcast)\s*$/i, '')
     .replace(/\s*(Podcast\s+(on|en)\s+\S+|en iVoox)\s*$/i, '').trim();
-  pon('nombre', nombre); pon('tema', d.tema); pon('notas', d.descripcion);
+  pon('nombre', nombre); pon('tema', d.tema); pon('notas', d.descripcion); temaDespues(d, u, false);
   if (/youtu/i.test(u) && $('#f_tipo')) $('#f_tipo').value = 'Canal YouTube';
   else if (/t\.me\//i.test(u) && $('#f_tipo')) $('#f_tipo').value = 'Telegram';
   if (k === 'podcasts') {

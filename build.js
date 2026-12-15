@@ -45,6 +45,27 @@ h = rep(h, '<base target="_top">\n<meta charset="utf-8">\n<meta name="viewport" 
 <script src="arranque.js?v=${v}"></script>`);
 h = rep(h, '</head>\n<body>', '</head>\n<body>\n<div class="entrada" id="entrada"><div style="font-size:54px">📈</div><h1>Mi Trading</h1><p>Cargando…</p></div>');
 h = rep(h, 'Abrir el archivo en Drive ↗', 'Abrir el archivo ↗');
+// El trader o canal de un vídeo es opcional: si no se pone, va a «Sin canal»
+h = rep(h, "{ k: 'padre', l: 'Trader o canal', req: 1,", "{ k: 'padre', l: 'Trader o canal (opcional)',");
+h = rep(h, "const nom = o.padre.trim(); delete o.padre;", "const nom = String(o.padre || '').trim() || 'Sin canal'; delete o.padre;");
+// Los datos del enlace salen al momento; el tema que propone Gemini llega después (sin bloquear)
+h = rep(h, "\\u23f3 Leyendo el enlace${D.tieneClave ? ' y pidiendo el tema a Gemini' : ''}\\u2026", "\\u23f3 Leyendo el enlace\\u2026");
+h = rep(h, "pon('nombre', nombre); pon('tema', d.tema); pon('notas', d.descripcion);", "pon('nombre', nombre); pon('tema', d.tema); pon('notas', d.descripcion); temaDespues(d, u, false);");
+h = rep(h, "\nfunction diagHTML(d) {", `
+function temaDespues(d, u, conInvitado) {
+  if (!D.tieneClave || !d.titulo) return;
+  const p = $('#prevEnlace'); if (!p) return;
+  const caja = document.createElement('div'); caja.className = 'mut'; caja.id = 'temaIA'; caja.style.marginTop = '4px';
+  caja.textContent = '\\u23f3 Gemini est\\u00e1 proponiendo el tema\\u2026'; p.appendChild(caja);
+  api('temaEnlace', d.titulo, d.canal || '', d.descripcion || '').then(t => {
+    if (!$('#f_url') || $('#f_url').value.trim() !== u) return;
+    const el = $('#f_tema'); if (el && t.tema && !el.value.trim()) el.value = t.tema;
+    const iv = $('#f_invitado'); if (conInvitado && iv && t.invitado && !iv.value.trim()) iv.value = t.invitado;
+    const c = $('#temaIA'); if (c) c.innerHTML = t.tema ? 'Tema propuesto: <b>' + esc(t.tema) + '</b>' : '\\u26a0\\ufe0f Gemini no ha propuesto tema ahora: ponlo t\\u00fa si quieres.';
+  }).catch(() => { const c = $('#temaIA'); if (c) c.textContent = '\\u26a0\\ufe0f Gemini no ha propuesto tema ahora: ponlo t\\u00fa si quieres.'; });
+}
+function diagHTML(d) {`);
+h = rep(h, "${d.avisoIA ? '<br>\\u26a0\\ufe0f ' + esc(d.avisoIA) : ''}</div></div>`;\n}\nfunction temaDespues", "${d.avisoIA ? '<br>\\u26a0\\ufe0f ' + esc(d.avisoIA) : ''}</div></div>`;\n  temaDespues(d, u, true);\n}\nfunction temaDespues");
 // GitHub guarda la página en caché unos minutos: si hay una versión más nueva, se recarga sola (una vez)
 h = h.replace('<head>', '<head>\n<script>/*build:' + BUILD + '*/(function(){try{var B="' + BUILD + '";' +
   'fetch(location.pathname,{cache:"no-cache"}).then(function(r){return r.text()}).then(function(t){' +
