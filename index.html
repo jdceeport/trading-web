@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<script>/*build:1797354533*/(function(){try{var B="1797354533";fetch(location.pathname,{cache:"no-cache"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*build:(\d+)\*\//);if(m&&m[1]!==B&&sessionStorage.getItem("tr_rec")!==m[1]){sessionStorage.setItem("tr_rec",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<meta charset="utf-8">
+<title>Mi Trading</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#6d4aff">
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><link rel="manifest" href="manifest.json">
+<style>
+.entrada{position:fixed;inset:0;z-index:300;background:#f6f5f2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.entrada h1{margin:0;font-size:24px;color:#1c1c1e}.entrada p{margin:0;color:#6b6b70;max-width:340px;line-height:1.5}
+.entrada .google{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e7e5df;border-radius:12px;padding:12px 20px;font-weight:600;font-size:15px;box-shadow:0 2px 8px #0001;cursor:pointer;color:#1c1c1e}
+.entrada .sec{background:none;border:1px solid #e7e5df;border-radius:10px;padding:8px 14px;cursor:pointer}
+</style>
+<script src="supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"></script>
+<script src="servidor.js?v=df6af0f2"></script>
+<script src="arranque.js?v=df6af0f2"></script>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--tx:#1c1c1e;--mut:#6b6b70;--bd:#e7e5df;--ac:#6d4aff;--ac2:#ede9ff;--ok:#10b981;--da:#ef4444;--dk:#1c1c1e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);font-size:15px;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 14px 4px;border-bottom:1px solid var(--bd)}
+.hin{max-width:900px;margin:0 auto}
+h1{font-size:21px;margin:0 0 8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--bd);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;cursor:pointer;white-space:nowrap;color:var(--tx);font-family:inherit}
+.chip.on{background:var(--dk);color:#fff;border-color:var(--dk)}
+.chip.sm{padding:5px 10px;font-size:13px}
+.chip .n{font-size:12px;opacity:.65;margin-left:4px}
+main{padding:12px 14px 80px;max-width:900px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h2{font-size:17px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:14px 0 6px}
+.mut{color:var(--mut);font-size:13px}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-size:15px;cursor:pointer;background:var(--dk);color:#fff;font-weight:600;font-family:inherit;text-decoration:none;display:inline-block}
+.btn.sec{background:#fff;color:var(--tx);border:1px solid var(--bd)}
+.btn.ac{background:var(--ac)}.btn.da{background:var(--da)}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{justify-content:space-between}
+.item{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid var(--bd);cursor:pointer}
+.item:last-child{border-bottom:0}
+.grow{flex:1;min-width:0}
+.tit{font-weight:600}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:8px;background:#f1f0ec;color:var(--mut);margin:3px 4px 0 0}
+.tag.a{background:var(--ac2);color:#4b2fd1}.tag.o{background:#d1fae5;color:#047857}.tag.p{background:#fef3c7;color:#b45309}.tag.v{background:#fee2e2;color:#b91c1c}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin-bottom:12px}
+.stat{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:10px 6px;text-align:center;cursor:pointer}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:12px;color:var(--mut)}
+.prev{color:var(--mut);font-size:13px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.txt{white-space:pre-wrap;line-height:1.5;word-break:break-word}
+pre.code{background:#1e1e24;color:#f2f2f2;padding:12px;border-radius:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.45;margin:6px 0}
+.md h4{margin:12px 0 4px;font-size:15px}.md p{margin:4px 0}
+.md table{border-collapse:collapse;font-size:13px;margin:6px 0;width:100%}.md td,.md th{border:1px solid var(--bd);padding:4px 6px;vertical-align:top;text-align:left}
+.portada{width:46px;height:66px;object-fit:cover;border-radius:6px;background:#eee;flex:0 0 auto}
+.star{border:0;background:none;font-size:20px;cursor:pointer;padding:0 2px;line-height:1}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.modal{background:#fff;width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+@media(min-width:600px){.ov{align-items:center}.modal{border-radius:18px}}
+label.f{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--bd);border-radius:10px;background:#fff;color:var(--tx)}
+textarea.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--dk);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;z-index:30;pointer-events:none}
+#toast.on{opacity:1}
+a{color:#4b2fd1}
+.vacio{color:var(--mut);font-size:14px;padding:6px 2px}
+.buscar{margin-bottom:8px}
+details.acc{background:#fffdf9;border:1px solid var(--bd);border-radius:14px;margin-bottom:10px}
+details.acc>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:'\25B8';color:var(--mut);font-size:13px;transition:.2s}
+details.acc[open]>summary::after{transform:rotate(90deg)}
+details.acc .cuerpo{padding:0 16px 14px}
+details.acc.vacio>summary{color:var(--mut);font-weight:500}
+.barraRes{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:7px 11px;font:inherit;font-size:14px;cursor:pointer;color:var(--tx)}
+.seg button+button{border-left:1px solid var(--bd)}
+.seg button.on{background:#8b4a2b;color:#fff}
+.btnTierra{background:#efe6da;color:var(--tx);border:0;border-radius:12px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer}
+.flash{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:6px 0;background:#fff}
+body.completa header{display:none}
+body.completa main{max-width:none}
+body.grande main{max-width:1200px}
+.md pre.code{position:relative}
+.md ol,.md ul{margin:4px 0;padding-left:22px}
+.kimg{position:relative;display:inline-block;margin-top:10px;max-width:360px;width:100%;cursor:zoom-in;border-radius:12px}
+.kimg img{width:100%;border-radius:12px;display:block}
+.kimg.sobre,.kport.sobre{outline:3px dashed var(--ac);outline-offset:2px}
+.klupa{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;border-radius:10px;padding:3px 8px;font-size:12px;pointer-events:none}
+.kcam{position:absolute;right:-6px;bottom:-6px;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:var(--ac);color:#fff;font-size:15px;padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.kport{position:relative;flex:0 0 auto;margin-right:4px}
+.kvac{width:70px!important;height:100px!important;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--mut);border:2px dashed var(--bd);background:#fafafa!important;cursor:pointer}
+.czona{border:2px dashed var(--bd);border-radius:14px;background:#faf9f6;min-height:130px;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px;cursor:pointer;text-align:center;color:var(--mut);font-size:13px;outline:none;position:relative;margin-top:6px}
+.czona:focus{border-color:var(--ac);background:#fff}
+.czona.sobre{border-color:var(--ac);background:var(--ac2);color:var(--ac)}
+.czona img{max-width:130px;max-height:110px;object-fit:contain;border-radius:8px;background:#fff}
+.czona .czt b{display:block;font-size:22px;margin-bottom:4px}
+.czona.subiendo::after{content:'Subiendo…';position:absolute;inset:0;background:rgba(255,255,255,.88);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--ac);border-radius:12px}
+.czb{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 6px}.czb .btn{flex:1;min-width:84px}
+.czu{display:flex;gap:6px}.czu input{flex:1;font-size:14px;padding:7px 10px}
+#zoomC{position:fixed;inset:0;background:rgba(15,15,20,.94);z-index:60;display:none;touch-action:none;overflow:hidden;user-select:none}
+#zoomC.on{display:block}
+#zoomC img{position:absolute;left:50%;top:50%;max-width:96vw;max-height:86vh;transform-origin:0 0;will-change:transform;background:#fff;border-radius:6px;-webkit-user-drag:none}
+#zoomC .zb{position:absolute;display:flex;gap:8px;z-index:2}
+#zoomC .zb button,#zoomC .zb a{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:12px;min-width:44px;height:44px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-decoration:none;padding:0 10px;font-family:inherit}
+#zoomC .zt{top:12px;right:12px}
+#zoomC .zbot{bottom:16px;left:50%;transform:translateX(-50%)}
+#zoomC .zh{position:absolute;top:14px;left:14px;right:120px;line-height:1.3;color:rgba(255,255,255,.7);font-size:13px}
+</style>
+</head>
+<body>
+<div class="entrada" id="entrada"><div style="font-size:54px">📈</div><h1>Mi Trading</h1><p>Cargando…</p></div>
+<header><div class="hin"><h1>📈 Mi Trading</h1><div class="tabs" id="tabs"></div></div></header>
+<main id="main"><p class="mut">Cargando&#x2026;</p></main>
+<div id="modal"></div>
+<div id="toast"></div>
+
+<script>
+/* ================= Configuración de colecciones ================= */
+const EST = (...a) => a.map(x => [x, x]);
+const VAL = [['', '—'], [1, '⭐'], [2, '⭐⭐'], [3, '⭐⭐⭐'], [4, '⭐⭐⭐⭐'], [5, '⭐⭐⭐⭐⭐']];
+const MARCOS = ['M1', 'M5', 'M15', 'M30', 'H1', 'H4', 'D1', 'W1'];
+const ESTILOS = ['Scalping', 'Intradía', 'Swing', 'Posicional'];
+const EMOCIONES = ['😌 Tranquilo', '💪 Confiado', '😬 Ansioso', '😨 Con miedo', '🤩 Eufórico', '😤 Frustrado', '⏳ Impaciente', '😡 Venganza'];
+
+const COL = {
+  sistemas: { hoja: 'Sistemas', ic: '🧭', n: 'Sistemas y métodos', uno: 'sistema', tit: 'nombre', sub: ['estilo', 'marco'], amb: 'general', filtro: 'estado', prevK: 'descripcion',
+    estados: ['Idea', 'En prueba', 'Operativo', 'En pausa', 'Descartado'], notas: 'Revisiones y mejoras', notaRef: 'Versión',
+    campos: [{ k: 'nombre', l: 'Nombre del sistema o método', req: 1, full: 1 }, { k: 'tipo', l: 'Se opera', t: 'select', o: EST('Manual', 'Robot', 'Manual y robot') },
+      { k: 'estado', l: 'Estado', t: 'select', o: 'estados' }, { k: 'estilo', l: 'Estilo', list: ESTILOS }, { k: 'marco', l: 'Marco temporal', list: MARCOS },
+      { k: 'activos', l: 'Activos', t: 'activos', full: 1, ph: 'XAUUSD, GER40… (separados por comas)' }, { k: 'tema', l: 'Tema', t: 'tema', full: 1 },
+      { k: 'descripcion', l: 'En pocas palabras', t: 'textarea' }, { k: 'entrada', l: 'Reglas de entrada', t: 'textarea', rows: 5 }, { k: 'salida', l: 'Stop loss y salida', t: 'textarea', rows: 4 },
+      { k: 'gestion', l: 'Gestión del riesgo y de la posición', t: 'textarea', rows: 4 }, { k: 'checklist', l: 'Checklist antes de operar (un punto por línea)', t: 'textarea', rows: 6 },
+      { k: 'url', l: 'Enlace (vídeo, curso, documento…)', full: 1 }, { k: 'notas', l: 'Notas', t: 'textarea' }] },
+  robots: { hoja: 'Robots', ic: '🤖', n: 'Robots', uno: 'robot', tit: 'nombre', sub: ['version', 'simbolo', 'marco'], amb: 'robots', filtro: 'estado', prevK: 'descripcion',
+    estados: ['Idea', 'En desarrollo', 'Backtest', 'Demo', 'Real', 'Retirado'], notas: 'Versiones y cambios', notaRef: 'Versión',
+    campos: [{ k: 'nombre', l: 'Nombre del robot (EA)', req: 1, full: 1 }, { k: 'version', l: 'Versión' }, { k: 'estado', l: 'Estado', t: 'select', o: 'estados' },
+      { k: 'sistema_id', l: 'Sistema en el que se basa', t: 'select', o: 'sistemas' }, { k: 'cuenta_id', l: 'Cuenta donde opera', t: 'select', o: 'cuentas' },
+      { k: 'simbolo', l: 'Símbolo', t: 'activo' }, { k: 'marco', l: 'Marco temporal', list: MARCOS }, { k: 'magic', l: 'Nº mágico (magic)' },
+      { k: 'descripcion', l: 'Qué hace', t: 'textarea' }, { k: 'parametros', l: 'Parámetros (los del .set o una lista)', t: 'textarea', mono: 1, rows: 6 },
+      { k: 'archivo', l: 'Archivo del robot (.mq5, .ex5, .set) — súbelo con 📎 en la ficha', full: 1 }, { k: 'url', l: 'Enlace (MQL5, código, curso…)', full: 1 }, { k: 'notas', l: 'Notas', t: 'textarea' }] },
+  cuentas: { hoja: 'Cuentas', ic: '🏦', n: 'Cuentas', uno: 'cuenta', tit: 'nombre', sub: ['broker', 'numero'], filtro: 'tipo', tipos: ['Real', 'Demo', 'Fondeo'],
+    estados: ['Activa', 'En pausa', 'Superada', 'Suspendida', 'Cerrada'], notas: 'Notas de la cuenta', notaRef: '',
+    campos: [{ k: 'nombre', l: 'Nombre de la cuenta', req: 1, full: 1, ph: 'Pepperstone real, FTMO 10k fase 1…' }, { k: 'tipo', l: 'Tipo', t: 'select', o: 'tipos' },
+      { k: 'estado', l: 'Estado', t: 'select', o: 'estados' }, { k: 'broker', l: 'Broker', list: ['Pepperstone', 'IC Markets', 'Darwinex', 'XTB', 'Admirals', 'Interactive Brokers'] },
+      { k: 'numero', l: 'Nº de cuenta' }, { k: 'plataforma', l: 'Plataforma', list: ['MT5', 'MT4', 'cTrader', 'TradingView'], d: 'MT5' }, { k: 'moneda', l: 'Moneda', list: ['EUR', 'USD'], d: 'EUR' },
+      { k: 'capital', l: 'Capital inicial', t: 'number' }, { k: 'riesgo', l: 'Riesgo por operación (1R, en dinero)', t: 'number' },
+      { k: 'prop_firm', l: 'Fondeo: empresa', list: ['FTMO', 'The5ers', 'FundedNext', 'Funding Pips', 'Darwinex Zero'] }, { k: 'fase', l: 'Fondeo: fase', list: ['Fase 1', 'Fase 2', 'Fondeada'] },
+      { k: 'objetivo_pct', l: 'Fondeo: objetivo (%)', t: 'number' }, { k: 'dd_diario_pct', l: 'Fondeo: pérdida diaria máx. (%)', t: 'number' }, { k: 'dd_total_pct', l: 'Fondeo: pérdida total máx. (%)', t: 'number' },
+      { k: 'fecha_inicio', l: 'Inicio', t: 'date' }, { k: 'fecha_fin', l: 'Fin', t: 'date' }, { k: 'url', l: 'Enlace (área de cliente…)', full: 1 }, { k: 'notas', l: 'Notas', t: 'textarea' }] },
+  traders: { hoja: 'Traders', ic: '👤', n: 'Traders y canales', uno: 'trader o canal', tit: 'nombre', sub: ['tipo', 'estilo'], amb: 'general', filtro: 'tipo',
+    tipos: ['Trader', 'Canal YouTube', 'Telegram', 'Podcast', 'Web / blog', 'Comunidad', 'Newsletter'], estados: ['Siguiendo', 'De vez en cuando', 'Por probar', 'Dejado'],
+    hijos: { n: 'Vídeos y contenidos', uno: 'vídeo o contenido', ic: '🎬', hecho: 'Visto' },
+    campos: [{ k: 'url', l: '🔗 Enlace (pégalo y se rellena solo)', full: 1, boton: ['✨ Rellenar', "rellenarCanal('traders')"], onch: "rellenarCanal('traders')", ph: 'YouTube, Telegram, web…', html: '<div id="prevEnlace"></div>' },
+      { k: 'nombre', l: 'Nombre', req: 1, full: 1 }, { k: 'tipo', l: 'Tipo', t: 'select', o: 'tipos' }, { k: 'estado', l: 'Estado', t: 'select', o: 'estados' },
+      { k: 'estilo', l: 'Estilo', list: ESTILOS.concat(['Algorítmico', 'Price action', 'SMC / ICT']) }, { k: 'mercados', l: 'Mercados', ph: 'Forex, oro, índices…' },
+      { k: 'tema', l: 'Tema', t: 'tema' }, { k: 'valoracion', l: 'Valoración', t: 'select', o: VAL }, { k: 'notas', l: 'Notas', t: 'textarea' }] },
+  cursos: { hoja: 'Cursos', ic: '🎓', n: 'Formación', uno: 'curso', tit: 'nombre', sub: ['plataforma', 'profesor'], amb: 'general', filtro: 'estado',
+    estados: ['Pendiente', 'En curso', 'Terminado', 'Abandonado'], notas: 'Apuntes del curso', notaRef: 'Lección / módulo',
+    campos: [{ k: 'nombre', l: 'Nombre del curso', req: 1, full: 1 }, { k: 'plataforma', l: 'Plataforma / escuela', list: ['Udemy', 'YouTube', 'MQL5', 'Escuela de trading', 'Presencial'] }, { k: 'profesor', l: 'Profesor' },
+      { k: 'estado', l: 'Estado', t: 'select', o: 'estados' }, { k: 'tema', l: 'Tema', t: 'tema' }, { k: 'progreso', l: 'Progreso (%)', t: 'number' }, { k: 'valoracion', l: 'Valoración', t: 'select', o: VAL },
+      { k: 'fecha_inicio', l: 'Inicio', t: 'date' }, { k: 'fecha_fin', l: 'Fin', t: 'date' }, { k: 'precio', l: 'Precio (€)', t: 'number' }, { k: 'certificado', l: 'Certificado', t: 'select', o: [['', '—'], ['si', 'Sí'], ['no', 'No']] },
+      { k: 'url', l: 'Enlace', full: 1 }, { k: 'notas', l: 'Notas', t: 'textarea' }] },
+  conceptos: { hoja: 'Conceptos', ic: '📚', n: 'Conceptos', uno: 'concepto', tit: 'titulo', sub: [], amb: 'conceptos', filtro: 'categoria', prevK: 'contenido',
+    tipos: ['Concepto', 'Patrón', 'Indicador', 'Regla', 'Fórmula', 'Error típico', 'Truco', 'Código MQL5', 'Enlace'], notas: 'Más apuntes', notaRef: '',
+    campos: [{ k: 'titulo', l: 'Concepto', req: 1, full: 1 }, { k: 'categoria', l: 'Categoría', t: 'tema' }, { k: 'tipo', l: 'Tipo', t: 'select', o: 'tipos' },
+      { k: 'contenido', l: 'Explicación', t: 'textarea', rows: 10 }, { k: 'url', l: 'Enlace', full: 1 }, { k: 'etiquetas', l: 'Etiquetas (separadas por comas)', full: 1 }] },
+  ideas: { hoja: 'Ideas', ic: '💡', n: 'Ideas', uno: 'idea', tit: 'titulo', sub: [], amb: 'general', filtro: 'estado', prevK: 'descripcion',
+    estados: ['Idea', 'Investigando', 'En prueba', 'Hecha', 'Descartada'], notas: 'Desarrollo de la idea', notaRef: '',
+    campos: [{ k: 'titulo', l: 'Idea', req: 1, full: 1 }, { k: 'descripcion', l: 'Descripción', t: 'textarea' }, { k: 'estado', l: 'Estado', t: 'select', o: 'estados' },
+      { k: 'prioridad', l: 'Prioridad', t: 'select', o: [['', '—'], ['Alta', '🔴 Alta'], ['Media', '🟡 Media'], ['Baja', '🟢 Baja']] }, { k: 'tema', l: 'Tema', t: 'tema', full: 1 }] }
+};
+const TABS = [['inicio', '🏠', 'Inicio'], ['diario', '📓', 'Diario'], ['stats', '📈', 'Estadísticas'], ['sistemas', '🧭', 'Sistemas'], ['robots', '🤖', 'Robots'], ['cuentas', '🏦', 'Cuentas'],
+  ['traders', '👤', 'Traders'], ['cursos', '🎓', 'Formación'], ['conceptos', '📚', 'Conceptos'], ['ideas', '💡', 'Ideas']];
+const SECC = [['infografia', '🖼️', 'Infografía'], ['idea_central', '💎', 'Idea central'], ['resumen', '📝', 'Resumen'], ['reglas', '⚙️', 'Reglas operativas'], ['ensenanzas', '💡', 'Enseñanzas'], ['conceptos', '🧩', 'Conceptos y modelos mentales'],
+  ['frases', '💬', 'Frases'], ['historias', '📖', 'Historias y ejemplos'], ['plan', '📅', 'Plan de acción'], ['mapa', '🗺️', 'Mapa mental'], ['autoevaluacion', '❓', 'Autoevaluación'],
+  ['flashcards', '🃏', 'Flashcards'], ['comic', '🎨', 'Cómic-resumen'], ['recomendados', '📚', 'Recursos y recomendados'], ['nota', '📌', 'Mis notas'], ['otros', '🗂️', 'Otros apartados']];
+const SECN = {}; SECC.forEach(s => SECN[s[0]] = s[1] + ' ' + s[2]);
+const TIPOS_AP = SECN;
+
+/* ================= Estado ================= */
+let D = null, vista = 'inicio', DET = null, EPI = null, OPD = null, DIA = null;
+let F = {};
+const flt = k => F[k] || (F[k] = { q: '', t: '', e: '', fav: false });
+
+/* ================= Utilidades ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = v => { if (v === '' || v == null) return ''; const n = Number(String(v).replace(',', '.')); return isNaN(n) ? '' : n; };
+const fnum = v => (v === '' || v == null) ? '' : String(Math.round(Number(v) * 100) / 100).replace('.', ',');
+const ff = f => f ? String(f).split('-').reverse().join('/') : '';
+const url = u => !u ? '' : (/^https?:/i.test(u) ? u : 'https:\/\/' + u);
+function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2200); }
+function err(e) { toast('\u26a0\ufe0f ' + (e && e.message ? e.message : e)); }
+function api(fn, ...args) { return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(e => { err(e); rej(e); })[fn](...args)); }
+function recargar() { return api('getData').then(d => { D = d; cargarSecciones(); render(); }); }
+async function guardar(hoja, obj, msg) { const r = await api('guardar', hoja, obj); toast(msg || 'Guardado \u2705'); await recargar(); return r; }
+async function borrar(hoja, id) { await api('borrar', hoja, id); toast('Borrado'); await recargar(); }
+function ir(v) { vista = v; DET = null; EPI = null; OPD = null; DIA = null; window.scrollTo(0, 0); render(); }
+function datos(key) { const c = COL[key]; if (!c) return []; return c.sec ? D.Fichas.filter(x => x.seccion_id === c.sec) : (D[c.hoja] || []); }
+
+/* Secciones propias (din\u00e1micas) */
+function cargarSecciones() {
+  Object.keys(COL).filter(k => COL[k].sec).forEach(k => delete COL[k]);
+  D.Secciones.slice().sort((a, b) => (Number(a.orden) || 0) - (Number(b.orden) || 0)).forEach(s => {
+    COL['s_' + s.id] = { hoja: 'Fichas', sec: s.id, ic: s.icono || '\ud83d\udcc1', n: s.nombre, uno: 'ficha', tit: 'titulo', sub: ['fuente'], amb: 'sec:' + s.id, filtro: 'tema', prevK: 'descripcion', apuntes: true, desc: s.descripcion,
+      campos: [{ k: 'titulo', l: 'T\u00edtulo', req: 1, full: 1 }, { k: 'tema', l: 'Tema', t: 'tema' }, { k: 'fuente', l: 'Fuente (de d\u00f3nde lo saco)' },
+        { k: 'descripcion', l: 'En pocas palabras', t: 'textarea' }, { k: 'url', l: 'Enlace', full: 1 }, { k: 'etiquetas', l: 'Etiquetas (separadas por comas)', full: 1 }] };
+  });
+}
+function formSeccion(id) {
+  const s = id ? D.Secciones.find(x => x.id === id) : null;
+  const n = s ? D.Fichas.filter(f => f.seccion_id === s.id).length : 0;
+  formulario(s ? 'Editar secci\u00f3n' : 'Nueva secci\u00f3n', [
+    { k: 'nombre', l: 'Nombre', req: 1, full: 1, ph: 'Historia, Bricolaje, Idiomas, Fotograf\u00eda\u2026' }, { k: 'icono', l: 'Icono (un emoji)', d: '\ud83d\udcc1', list: ['\ud83d\udcd6', '\ud83c\udfdb\ufe0f', '\ud83d\udd2c', '\ud83c\udf0d', '\ud83c\udfa8', '\ud83d\udde3\ufe0f', '\ud83d\udcf7', '\ud83d\udd27', '\ud83c\udf31', '\ud83d\udcb0', '\ud83e\udde9', '\ud83c\udf73', '\ud83c\udfb5', '\u2696\ufe0f'] },
+    { k: 'orden', l: 'Orden', t: 'number', d: D.Secciones.length + 1 }, { k: 'descripcion', l: 'Descripci\u00f3n', t: 'textarea' }
+  ], s || {}, async o => { const r = await guardar('Secciones', o); vista = 's_' + r.id; DET = null; render(); },
+  s ? () => { if (n) { toast('Tiene ' + n + ' fichas: vac\u00edala antes de borrarla'); return; } vista = 'inicio'; borrar('Secciones', s.id); } : null);
+}
+function temas(amb) {
+  const t = D.Temas.filter(x => x.ambito === amb).sort((a, b) => (Number(a.orden) || 0) - (Number(b.orden) || 0)).map(x => x.nombre);
+  return t;
+}
+function copiar(txt) {
+  const ok = () => toast('Copiado \ud83d\udccb');
+  const plan = () => { const t = document.createElement('textarea'); t.value = txt; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) { toast('No se pudo copiar'); } t.remove(); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, plan); else plan();
+}
+/* Markdown sencillo para res\u00famenes */
+let CODES = [];
+function copiarCodigo(i) { copiar(CODES[i] || ''); }
+function md(t) {
+  const L = String(t || '').split('\n'); let h = '', tabla = null, code = null;
+  const inl = s => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>');
+  const cerrarT = () => { if (tabla) { h += '<table>' + tabla.join('') + '</table>'; tabla = null; } };
+  L.forEach(l => {
+    if (/^\s*```/.test(l)) {
+      if (code === null) { cerrarT(); code = []; return; }
+      const i = CODES.push(code.join('\n')) - 1;
+      h += `<div style="position:relative"><button class="btn sm sec" style="position:absolute;right:6px;top:6px" onclick="copiarCodigo(${i})">\ud83d\udccb Copiar</button><pre class="code">${esc(code.join('\n'))}</pre></div>`; code = null; return;
+    }
+    if (code !== null) { code.push(l); return; }
+    if (/^\s*\|/.test(l)) {
+      if (/^\s*\|[\s|:-]+\|\s*$/.test(l)) return;
+      const cel = l.trim().replace(/^\||\|$/g, '').split('|');
+      (tabla = tabla || []).push('<tr>' + cel.map(c => `<td>${inl(c.trim())}</td>`).join('') + '</tr>'); return;
+    }
+    cerrarT();
+    if (/^#{1,6}\s/.test(l)) h += `<h4>${inl(l.replace(/^#+\s/, ''))}</h4>`;
+    else if (/^\s*[-*\u2022]\s/.test(l)) h += `<p style="padding-left:${Math.min(3, Math.floor(l.search(/\S/) / 2)) * 14}px">\u2022 ${inl(l.replace(/^\s*[-*\u2022]\s/, ''))}</p>`;
+    else if (/^\s*\d+[.)]\s/.test(l)) h += `<p style="padding-left:${Math.min(3, Math.floor(l.search(/\S/) / 2)) * 14}px">${inl(l.trim())}</p>`;
+    else if (l.trim()) h += `<p>${inl(l)}</p>`;
+  });
+  cerrarT();
+  if (code !== null) h += `<pre class="code">${esc(code.join('\n'))}</pre>`;
+  return `<div class="md">${h}</div>`;
+}
+
+/* ================= Formulario gen\u00e9rico ================= */
+let FORM = null;
+function formulario(tit, campos, val, ok, del) {
+  val = val || {};
+  FORM = { campos, ok, del, val, conf: false, extra: {} };
+  let h = `<div class="ov" onclick="if(event.target===this)cerrar()"><div class="modal"><h2 style="margin:0 0 4px">${esc(tit)}</h2><div class="grid2">`;
+  campos.forEach(c => {
+    let v = val[c.k] != null && val[c.k] !== '' ? val[c.k] : (c.d != null ? c.d : '');
+    if (c.t === 'number') v = fnum(v);
+    const full = (c.full || c.t === 'textarea') ? ' style="grid-column:1/-1"' : '';
+    h += `<div${full}><label class="f">${esc(c.l)}</label>`;
+    if (c.t === 'select') h += `<select id="f_${c.k}">${c.o.map(o => `<option value="${esc(o[0])}"${String(o[0]) === String(v) ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
+    else if (c.t === 'textarea') h += `<textarea id="f_${c.k}" rows="${c.rows || 3}" ${c.mono ? 'class="mono"' : ''}>${esc(v)}</textarea>`;
+    else if (c.t === 'check') h += `<label class="row" style="margin-top:4px;gap:8px;cursor:pointer"><input type="checkbox" id="f_${c.k}" style="width:auto" ${v ? 'checked' : ''}> <span>${esc(c.txt || '')}</span></label>`;
+    else h += (c.boton ? '<div class="row" style="flex-wrap:nowrap">' : '') + `<input id="f_${c.k}" type="${c.t === 'date' ? 'date' : 'text'}" ${c.t === 'number' ? 'inputmode="decimal"' : ''} value="${esc(v)}" ${c.list ? 'list="dl_' + c.k + '"' : ''} ${c.ph ? 'placeholder="' + esc(c.ph) + '"' : ''} ${c.onch ? `onchange="${c.onch}"` : ''}>` +
+      (c.list ? `<datalist id="dl_${c.k}">${c.list.map(x => `<option value="${esc(x)}">`).join('')}</datalist>` : '') +
+      (c.boton ? `<button class="btn sm ac" type="button" onclick="${c.boton[1]}">${c.boton[0]}</button></div>` : '');
+    if (c.html) h += c.html;
+    h += `</div>`;
+  });
+  h += `</div><div class="row sp" style="margin-top:16px">${del ? '<button class="btn da sm" id="bdel" onclick="formBorrar()">\ud83d\uddd1 Borrar</button>' : '<span></span>'}<div class="row"><button class="btn sec" onclick="cerrar()">Cancelar</button><button class="btn ac" onclick="formOk()">Guardar</button></div></div></div></div>`;
+  $('#modal').innerHTML = h;
+  const pri = $('#modal input, #modal textarea'); if (pri && !val.id) pri.focus();
+}
+function formOk() {
+  const o = {};
+  for (const c of FORM.campos) {
+    if (c.t === 'check') { o[c.k] = $('#f_' + c.k).checked; continue; }
+    let v = $('#f_' + c.k).value; if (c.t !== 'textarea') v = v.trim();
+    if (c.t === 'number') v = num(v);
+    if (c.req && String(v).trim() === '') { toast('Falta: ' + c.l); return; }
+    o[c.k] = v;
+  }
+  Object.assign(o, FORM.extra);
+  if (FORM.val.id) o.id = FORM.val.id;
+  const f = FORM.ok; cerrar(); f(o);
+}
+function formBorrar() {
+  if (!FORM.conf) { FORM.conf = true; $('#bdel').textContent = '\u00bfSeguro? Toca otra vez'; return; }
+  const f = FORM.del; cerrar(); f();
+}
+function cerrar() { $('#modal').innerHTML = ''; }
+
+/* ================= Render ================= */
+function render() {
+  CODES = [];
+  const tabs = TABS.concat(D ? Object.keys(COL).filter(k => COL[k].sec).map(k => [k, COL[k].ic, COL[k].n]) : []);
+  $('#tabs').innerHTML = tabs.map(t => `<button class="chip ${vista === t[0] ? 'on' : ''}" onclick="ir('${t[0]}')">${esc(t[1])} ${esc(t[2])}</button>`).join('') + (D ? `<button class="chip" onclick="formSeccion()">\u2795 Secci\u00f3n</button>` : '');
+  if (!D) return;
+  if (!COL[vista] && ['inicio', 'diario', 'stats'].indexOf(vista) < 0) vista = 'inicio';
+  let h;
+  if (EPI) h = vEpisodio(EPI);
+  else if (OPD) h = vOperacion(OPD);
+  else if (DIA) h = vDia(DIA);
+  else if (vista === 'inicio') h = vInicio();
+  else if (vista === 'diario') h = vDiario();
+  else if (vista === 'stats') h = vStats();
+  else h = DET ? vDetalle(vista, DET) : vLista(vista);
+  $('#main').innerHTML = h;
+}
+
+/* ---------- Inicio (en el bloque de trading) ---------- */
+let QG = '';
+function resultadosGlobales(q) {
+  let h = '', total = 0;
+  const pal = q.split(/\s+/).filter(Boolean);
+  const casa = o => { const t = Object.values(o).join(' ').toLowerCase(); return pal.every(p => t.indexOf(p) >= 0); };
+  Object.keys(COL).forEach(k => {
+    const r = datos(k).filter(casa);
+    const ns = D.Notas.filter(n => n.coleccion === k && casa(n)).map(n => datos(k).find(x => x.id === n.padre_id)).filter(Boolean).filter(x => r.indexOf(x) < 0);
+    const todos = r.concat(ns);
+    if (todos.length) { total += todos.length; h += `<div class="card"><h2>${COL[k].ic} ${COL[k].n} <span class="mut">${todos.length}</span></h2>${todos.slice(0, 20).map(x => itemHTML(k, x, false)).join('')}</div>`; }
+  });
+  const eps = D.Episodios.filter(e => casa(e) || D.Apuntes.some(a => a.padre_tipo === 'episodio' && a.padre_id === e.id && casa(a)));
+  if (eps.length) { total += eps.length; h += `<div class="card"><h2>\ud83c\udf99\ufe0f Episodios y v\u00eddeos <span class="mut">${eps.length}</span></h2>${eps.slice(0, 20).map(itemEpisodio).join('')}</div>`; }
+  const fichasAp = D.Fichas.filter(f => D.Apuntes.some(a => a.padre_tipo === 'ficha' && a.padre_id === f.id && casa(a)) && !casa(f));
+  if (fichasAp.length) { total += fichasAp.length; h += `<div class="card"><h2>\ud83d\udcdd En apuntes de fichas <span class="mut">${fichasAp.length}</span></h2>${fichasAp.slice(0, 20).map(f => itemHTML('s_' + f.seccion_id, f, true)).join('')}</div>`; }
+  const ops = D.Operaciones.filter(casa);
+  if (ops.length) { total += ops.length; h += `<div class="card"><h2>📓 Operaciones <span class="mut">${ops.length}</span></h2>${ops.sort(ordOps).slice(0, 30).map(itemOperacion).join('')}</div>`; }
+  const dias = D.Dias.filter(casa);
+  if (dias.length) { total += dias.length; h += `<div class="card"><h2>🗓️ Días del diario <span class="mut">${dias.length}</span></h2>${dias.slice(0, 20).map(d => `<div class="item" onclick="abrirDia('${d.fecha}')"><div class="grow"><div class="tit">${ff(d.fecha)} ${esc(d.animo || '')}</div><div class="prev">${esc(String(d.plan || d.revision || '').slice(0, 200))}</div></div></div>`).join('')}</div>`; }
+  return total ? h : '<div class="card vacio">No encuentro nada con eso.</div>';
+}
+
+/* ---------- Lista gen\u00e9rica ---------- */
+function itemHTML(k, x, conTipo) {
+  const c = COL[k];
+  const sub = c.sub.map(s => x[s]).filter(Boolean).join(' \u00b7 ');
+  const tagF = x[c.filtro] && c.filtro !== 'estado' ? `<span class="tag a">${esc(x[c.filtro])}</span>` : '';
+  const est = x.estado ? `<span class="tag ${/Terminad|Hecha|Operativo|Siguiendo|Activa|Real|Superada/.test(x.estado) ? 'o' : /curso|prueba|desarrollo|Investigando|Backtest|Demo|pausa/.test(x.estado) ? 'p' : /Descart|Retirad|Suspendida|Abandon/.test(x.estado) ? 'v' : ''}">${esc(x.estado)}</span>` : '';
+  const prog = k === 'cursos' && x.progreso !== '' && x.progreso != null ? `<span class="tag">${fnum(x.progreso)} %</span>` : '';
+  const val = x.valoracion ? `<span class="tag">${'\u2b50'.repeat(Number(x.valoracion) || 0)}</span>` : '';
+  const tema = x.tema && c.filtro !== 'tema' ? `<span class="tag">${esc(x.tema)}</span>` : '';
+  const prev = c.prevK && x[c.prevK] ? `<div class="prev">${esc(String(x[c.prevK]).slice(0, 220))}</div>` : '';
+  const nn = c.hijos ? 0 : c.apuntes ? D.Apuntes.filter(a => a.padre_tipo === 'ficha' && a.padre_id === x.id).length : D.Notas.filter(n => n.coleccion === k && n.padre_id === x.id).length;
+  const ne = c.hijos ? D.Episodios.filter(e => e.padre_id === x.id).length : 0;
+  const go = `vista='${k}'`;
+  const extraIt = c.itemExtra ? c.itemExtra(x) : '';
+  return `<div class="item" onclick="${go};DET='${x.id}';OPD=null;DIA=null;EPI=null;window.scrollTo(0,0);render()"><div class="grow"><div class="tit">${x.favorito === 'si' ? '\u2b50 ' : ''}${conTipo ? c.ic + ' ' : ''}${esc(x[c.tit])}</div>
+    ${sub ? `<div class="mut">${esc(sub)}</div>` : ''}${tagF}${est}${prog}${tema}${val}${nn ? `<span class="tag">\ud83d\udcdd ${nn}</span>` : ''}${ne ? `<span class="tag">${c.hijos.ic} ${ne}</span>` : ''}${extraIt}${prev}</div>
+    ${c.copiar && x[c.copiar] ? `<button class="btn sm sec" onclick="event.stopPropagation();copiarItem('${k}','${x.id}')">\ud83d\udccb</button>` : ''}
+    ${x.url ? `<a class="btn sm sec" target="_blank" onclick="event.stopPropagation()" href="${esc(url(x.url))}">\u2197</a>` : ''}</div>`;
+}
+function copiarItem(k, id) {
+  const x = datos(k).find(y => y.id === id); copiar(String(x[COL[k].copiar]));
+  if (k === 'prompts') { x.usos = (Number(x.usos) || 0) + 1; google.script.run.usarPrompt(id); }
+}
+function vLista(k) {
+  const c = COL[k], f = flt(k);
+  let xs = datos(k).slice();
+  const valoresFiltro = c.filtro === 'estado' ? c.estados : c.filtro === 'tipo' ? c.tipos : temas(c.amb);
+  const usados = new Set(xs.map(x => x[c.filtro]).filter(Boolean));
+  const chips = valoresFiltro.filter(v => usados.has(v)).concat([...usados].filter(v => valoresFiltro.indexOf(v) < 0));
+  if (f.t) xs = xs.filter(x => x[c.filtro] === f.t);
+  if (f.fav) xs = xs.filter(x => x.favorito === 'si');
+  const q = f.q.trim().toLowerCase();
+  if (q) { const pal = q.split(/\s+/); xs = xs.filter(x => { const t = (Object.values(x).join(' ') + ' ' + D.Notas.filter(n => n.padre_id === x.id).map(n => n.titulo + ' ' + n.contenido).join(' ')).toLowerCase(); return pal.every(p => t.indexOf(p) >= 0); }); }
+  xs.sort((a, b) => (b.favorito === 'si') - (a.favorito === 'si') || String(b.creado).localeCompare(String(a.creado)));
+  let h = `<div class="row sp" style="margin-bottom:8px"><b>${c.ic} ${c.n} <span class="mut">${datos(k).length}</span></b><span class="row">${c.sec ? `<button class="btn sm sec" onclick="formSeccion('${c.sec}')">\u270f\ufe0f Secci\u00f3n</button>` : ''}${c.filtro !== 'estado' && c.filtro !== 'tipo' ? `<button class="btn sm sec" onclick="gestionTemas('${c.amb}')">\u2699\ufe0f ${c.filtro === 'seccion' ? 'Secciones' : 'Temas'}</button>` : ''}${c.hijos ? `<button class="btn sm ac" onclick="formEpisodio('${k}')">${c.hijos.ic} + Vídeo por enlace</button><button class="btn sm sec" onclick="formItem('${k}')">+ Trader o canal</button>` : `<button class="btn sm" onclick="formItem('${k}')">+ Nuevo</button>`}</span></div>
+    ${c.desc ? `<p class="mut" style="margin:-2px 0 8px">${esc(c.desc)}</p>` : ''}
+    <input class="buscar" id="q_${k}" placeholder="\ud83d\udd0d Buscar en ${c.n.toLowerCase()}\u2026" value="${esc(f.q)}" oninput="flt('${k}').q=this.value;clearTimeout(window._q);window._q=setTimeout(()=>{render();const i=$('#q_${k}');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)">
+    <div class="tabs"><button class="chip sm ${!f.t ? 'on' : ''}" onclick="flt('${k}').t='';render()">Todos</button>${chips.map(v => `<button class="chip sm ${f.t === v ? 'on' : ''}" data-v="${esc(v)}" onclick="flt('${k}').t=this.dataset.v;render()">${esc(v)}<span class="n">${datos(k).filter(x => x[c.filtro] === v).length}</span></button>`).join('')}
+    <button class="chip sm ${f.fav ? 'on' : ''}" onclick="flt('${k}').fav=!flt('${k}').fav;render()">\u2b50 Favoritos</button></div>`;
+  if (c.hijos) {
+    const ult = D.Episodios.filter(e => e.coleccion === k).sort((a, b) => String(b.creado).localeCompare(String(a.creado))).slice(0, 8);
+    h += `<div class="card"><h2>${c.hijos.ic} \u00daltimos ${c.hijos.n.toLowerCase()}</h2>${ult.length ? ult.map(itemEpisodio).join('') : `<div class="vacio">Pulsa <b>${c.hijos.ic} + Vídeo por enlace</b>, pega el enlace y la app rellena el resto (y crea el canal si no existe).</div>`}</div>`;
+    h += `<h3 style="margin:4px 2px 8px">👤 Traders y canales</h3>`;
+  }
+  h += `<div class="card">${xs.length ? xs.map(x => itemHTML(k, x)).join('') : `<div class="vacio">${datos(k).length ? 'Nada con ese filtro.' : c.hijos ? 'Se crearán solos al añadir vídeos, o pulsa “+ Trader o canal”.' : 'A\u00fan no hay ' + c.n.toLowerCase() + '. Pulsa \u201c+ Nuevo\u201d.'}</div>`}</div>`;
+  return h;
+}
+
+/* ---------- Ficha / detalle ---------- */
+function vDetalle(k, id) {
+  const c = COL[k], x = datos(k).find(y => y.id === id);
+  if (!x) { DET = null; return vLista(k); }
+  const big = ['descripcion', 'entrada', 'salida', 'gestion', 'contenido', 'parametros', 'notas'];
+  let h = `<div class="row sp" style="margin-bottom:8px"><button class="btn sm sec" onclick="DET=null;render()">\u2190 ${c.n}</button>
+    <span class="row"><button class="star" title="Favorito" onclick="favorito('${k}','${x.id}')">${x.favorito === 'si' ? '\u2b50' : '\u2606'}</button><button class="btn sm" onclick="formItem('${k}','${x.id}')">\u270f\ufe0f Editar</button></span></div>
+    <div class="card"><h2>${c.ic} ${esc(x[c.tit])}</h2>`;
+  const lineas = c.campos.filter(f => f.k !== c.tit && big.indexOf(f.k) < 0 && f.k !== 'url' && f.k !== 'checklist' && x[f.k] !== '' && x[f.k] != null);
+  h += lineas.map(f => {
+    let v = x[f.k];
+    if (f.k === 'valoracion') v = '\u2b50'.repeat(Number(v) || 0);
+    else if (f.t === 'date') v = ff(v);
+    else if (f.k === 'progreso') v = fnum(v) + ' %';
+    else if (f.k === 'precio') v = fnum(v) + ' \u20ac';
+    else if (f.k === 'certificado') v = v === 'si' ? 'Sí' : 'No';
+    else if (/_id$/.test(f.k)) v = nombreDe(f.k, v);
+    else if (f.t === 'number' && /capital|riesgo/.test(f.k)) v = dinero(v, x.moneda);
+    else if (/_pct$/.test(f.k)) v = fnum(v) + ' %';
+    else if (f.k === 'archivo') return '';
+    return `<span class="tag ${f.k === c.filtro ? 'a' : ''}">${esc(f.l)}: <b>${esc(v)}</b></span>`;
+  }).join('');
+  if (x.url) h += `<div style="margin-top:10px"><a class="btn sm sec" target="_blank" href="${esc(url(x.url))}">\u2197 Abrir enlace</a></div>`;
+  big.forEach(b => {
+    if (!x[b]) return;
+    const f = c.campos.find(z => z.k === b); if (!f) return;
+    const esCodigo = b === 'parametros' || (b === 'contenido' && k !== 'conceptos');
+    h += `<h3 class="row sp">${esc(f.l)}${esCodigo ? `<button class="btn sm ac" onclick="copiar(datos('${k}').find(y=>y.id==='${x.id}').${b})">📋 Copiar</button>` : ''}</h3>` +
+      (esCodigo ? `<pre class="code">${esc(x[b])}</pre>` : k === 'conceptos' && b === 'contenido' ? md(x[b]) : `<div class="txt">${esc(x[b])}</div>`);
+  });
+  if (x.archivo) h += `<div style="margin-top:8px"><a class="btn sm sec" target="_blank" href="${esc(url(x.archivo))}">📎 Archivo del robot</a></div>`;
+  h += `<div class="mut" style="margin-top:10px">Añadido el ${ff(x.creado)}</div></div>`;
+  if (c.extra) h += c.extra(x);
+  if (c.hijos) return h + cardEpisodios(k, x);
+  if (c.apuntes) return h + bloqueApuntes('ficha', x.id);
+  const ns = D.Notas.filter(n => n.coleccion === k && n.padre_id === x.id).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+  h += `<div class="card"><h2>\ud83d\udcdd ${c.notas} <button class="btn sm" onclick="formNota('${k}','${x.id}')">+ A\u00f1adir</button></h2>
+    ${ns.length ? ns.map(n => `<div class="item" onclick="formNota('${k}','${x.id}','${n.id}')"><div class="grow"><div class="tit">${esc(n.titulo || '')}</div>
+      ${n.ref ? `<span class="tag">${esc(n.ref)}</span>` : ''}<span class="tag">${ff(n.fecha)}</span>
+      ${n.contenido ? `<div class="txt" style="margin-top:4px">${esc(n.contenido)}</div>` : ''}</div>
+      ${n.url ? `<a class="btn sm sec" target="_blank" onclick="event.stopPropagation()" href="${esc(url(n.url))}">\u2197</a>` : ''}</div>`).join('') : '<div class="vacio">Nada todav\u00eda.</div>'}</div>`;
+  return h;
+}
+function favorito(k, id) {
+  const x = datos(k).find(y => y.id === id);
+  x.favorito = x.favorito === 'si' ? '' : 'si'; render();
+  google.script.run.withFailureHandler(err).guardar(COL[k].hoja, { id, favorito: x.favorito });
+}
+function camposDe(k) {
+  const c = COL[k];
+  return c.campos.map(f => {
+    const g = Object.assign({}, f);
+    if (f.t === 'tema') { g.t = 'text'; g.list = temas(c.amb); }
+    if (f.t === 'select' && typeof f.o === 'string') g.o = opcionesDe(f.o, c);
+    if (f.t === 'activo' || f.t === 'activos') { g.t = 'text'; g.list = activos(); }
+    return g;
+  });
+}
+function formItem(k, id) {
+  RELL = '';
+  const c = COL[k], x = id ? datos(k).find(y => y.id === id) : null;
+  const ini = {};
+  if (!x) { if (c.estados) ini.estado = c.estados[0]; if (c.tipos) ini.tipo = c.tipos[0]; const f = flt(k); if (f.t) ini[c.filtro] = f.t; }
+  formulario(x ? 'Editar ' + c.uno : 'Nuevo ' + c.uno, camposDe(k), x || ini,
+    async o => {
+      if (!x) o.creado = D.hoy;
+      if (c.sec) o.seccion_id = c.sec;
+      const t = c.campos.find(f => f.t === 'tema');
+      const valT = t ? String(o[t.k] || '').trim() : '';
+      if (valT && temas(c.amb).indexOf(valT) < 0) await api('guardar', 'Temas', { ambito: c.amb, nombre: valT, orden: temas(c.amb).length + 1 });
+      const r = await guardar(c.hoja, o);
+      if (!x) { if (vista !== 'inicio') vista = k; if (vista !== 'inicio') { DET = r.id; render(); } }
+    },
+    x ? () => { DET = null; borrar(c.hoja, x.id); } : null);
+}
+function formNota(k, padre, id) {
+  const c = COL[k], n = id ? D.Notas.find(y => y.id === id) : null;
+  const campos = [{ k: 'titulo', l: 'T\u00edtulo', full: 1 }];
+  if (c.notaRef) campos.push({ k: 'ref', l: c.notaRef });
+  campos.push({ k: 'fecha', l: 'Fecha', t: 'date', d: D.hoy }, { k: 'contenido', l: 'Contenido', t: 'textarea', rows: 6 }, { k: 'url', l: 'Enlace', full: 1 });
+  formulario(n ? 'Editar' : c.notas, campos, n || {}, o => { o.coleccion = k; o.padre_id = padre; guardar('Notas', o); }, n ? () => borrar('Notas', n.id) : null);
+}
+
+/* ---------- Temas / secciones ---------- */
+function gestionTemas(amb) {
+  const t = D.Temas.filter(x => x.ambito === amb).sort((a, b) => (Number(a.orden) || 0) - (Number(b.orden) || 0));
+  $('#modal').innerHTML = `<div class="ov" onclick="if(event.target===this)cerrar()"><div class="modal"><h2 style="margin:0 0 8px">\u2699\ufe0f ${amb === 'informatica' ? 'Secciones de inform\u00e1tica' : 'Temas'}</h2>
+    ${t.map(x => `<div class="item" style="cursor:default"><span class="grow">${esc(x.nombre)}</span><button class="btn sm sec" onclick="renombrarTema('${x.id}')">\u270f\ufe0f</button><button class="btn sm sec" onclick="borrarTema('${x.id}')">\ud83d\uddd1</button></div>`).join('')}
+    <div class="row" style="margin-top:10px;flex-wrap:nowrap"><input id="nt" placeholder="Nuevo\u2026" onkeydown="if(event.key==='Enter')nuevoTema('${amb}')"><button class="btn sm" onclick="nuevoTema('${amb}')">+ A\u00f1adir</button></div>
+    <p class="mut">Al renombrar se actualizan tambi\u00e9n los elementos que lo usan.</p>
+    <div class="row" style="justify-content:flex-end"><button class="btn sec" onclick="cerrar()">Cerrar</button></div></div></div>`;
+}
+async function nuevoTema(amb) {
+  const v = $('#nt').value.trim(); if (!v) return;
+  await api('guardar', 'Temas', { ambito: amb, nombre: v, orden: temas(amb).length + 1 });
+  await recargar(); gestionTemas(amb);
+}
+async function borrarTema(id) {
+  const t = D.Temas.find(x => x.id === id);
+  await api('borrar', 'Temas', id); await recargar(); gestionTemas(t.ambito);
+}
+function renombrarTema(id) {
+  const t = D.Temas.find(x => x.id === id);
+  formulario('Renombrar', [{ k: 'nombre', l: 'Nombre', req: 1, full: 1 }], t, async o => {
+    const cambios = [];
+    Object.keys(COL).forEach(k => {
+      const c = COL[k]; if (c.amb !== t.ambito) return;
+      const campo = c.campos.find(f => f.t === 'tema').k;
+      datos(k).filter(x => x[campo] === t.nombre).forEach(x => cambios.push([c.hoja, { id: x.id, [campo]: o.nombre }]));
+    });
+    for (const ch of cambios) await api('guardar', ch[0], ch[1]);
+    await api('guardar', 'Temas', { id, nombre: o.nombre }); await recargar(); gestionTemas(t.ambito); toast('Renombrado \u2705');
+  });
+}
+
+/* ---------- Episodios / v\u00eddeos ---------- */
+function itemEpisodio(e) {
+  const c = COL[e.coleccion], p = (D[c.hoja] || []).find(x => x.id === e.padre_id) || {};
+  const ap = D.Apuntes.filter(a => a.padre_tipo === 'episodio' && a.padre_id === e.id);
+  const tipos = {}; ap.forEach(a => tipos[a.tipo] = (tipos[a.tipo] || 0) + 1);
+  return `<div class="item" onclick="abrirEpisodio('${e.id}')"><div class="grow"><div class="tit">${e.favorito === 'si' ? '\u2b50 ' : ''}${c.hijos.ic} ${esc(e.titulo)}</div>
+    <div class="mut">${esc(p.nombre || '')}${e.numero !== '' && e.numero != null ? ' \u00b7 n\u00ba ' + esc(e.numero) : ''}${e.invitado ? ' \u00b7 con ' + esc(e.invitado) : ''}</div>
+    ${e.fecha ? `<span class="tag">${ff(e.fecha)}</span>` : ''}${e.estado ? `<span class="tag ${e.estado === c.hijos.hecho ? 'o' : 'p'}">${esc(e.estado)}</span>` : ''}${e.valoracion ? `<span class="tag">${'\u2b50'.repeat(Number(e.valoracion) || 0)}</span>` : ''}
+    ${Object.keys(tipos).map(t => `<span class="tag a">${(TIPOS_AP[t] || t).split(' ')[0]} ${tipos[t]}</span>`).join('')}</div>
+    ${e.url ? `<a class="btn sm sec" target="_blank" onclick="event.stopPropagation()" href="${esc(url(e.url))}">\u2197</a>` : ''}</div>`;
+}
+function abrirEpisodio(id) { EPI = id; window.scrollTo(0, 0); render(); }
+function cardEpisodios(k, x) {
+  const c = COL[k];
+  const es = D.Episodios.filter(e => e.padre_id === x.id).sort((a, b) => String(b.fecha || b.creado).localeCompare(String(a.fecha || a.creado)));
+  return `<div class="card"><h2>${c.hijos.ic} ${c.hijos.n} <button class="btn sm" onclick="formEpisodio('${k}',null,'${x.id}')">+ ${c.hijos.uno}</button></h2>
+    ${es.length ? es.map(itemEpisodio).join('') : `<div class="vacio">A\u00f1ade un ${c.hijos.uno} para guardar su resumen, ideas y ense\u00f1anzas.</div>`}</div>`;
+}
+function formEpisodio(k, id, padre) {
+  RELL = id ? (D.Episodios.find(x => x.id === id) || {}).url || '' : '';
+  const c = COL[k], e = id ? D.Episodios.find(x => x.id === id) : null;
+  const padres = datos(k);
+  const pAct = padres.find(p => p.id === (e ? e.padre_id : padre));
+  const campos = [{ k: 'url', l: '\ud83d\udd17 Enlace del ' + c.hijos.uno + ' (p\u00e9galo y se rellena solo)', full: 1, boton: ['\u2728 Rellenar', `rellenarEnlace('${k}')`], onch: `rellenarEnlace('${k}')`, ph: 'YouTube, podcast, artículo…', html: '<div id="prevEnlace"></div>' },
+    { k: 'padre', l: 'Trader o canal', req: 1, list: padres.map(p => p.nombre), d: pAct ? pAct.nombre : '' },
+    { k: 'tema', l: 'Tema', list: temas('general') },
+    { k: 'titulo', l: 'T\u00edtulo del ' + c.hijos.uno, req: 1, full: 1 }];
+  campos.push({ k: 'invitado', l: 'Invitado / ponente' });
+  campos.push({ k: 'fecha', l: 'Fecha de publicaci\u00f3n', t: 'date' }, { k: 'duracion', l: 'Duraci\u00f3n' },
+    { k: 'estado', l: 'Estado', t: 'select', o: [[c.hijos.hecho, c.hijos.hecho], ['A medias', 'A medias'], ['Pendiente', 'Pendiente']] },
+    { k: 'valoracion', l: 'Valoraci\u00f3n', t: 'select', o: VAL }, { k: 'descripcion', l: 'Descripci\u00f3n', t: 'textarea' });
+  if (!e && D.tieneClave) campos.push({ k: 'auto', l: '', t: 'check', d: true, txt: '✨ Hacer el resumen con Gemini al guardar (vídeos de YouTube)', full: 1 });
+  formulario(e ? 'Editar ' + c.hijos.uno : 'Nuevo ' + c.hijos.uno, campos, Object.assign({ padre: pAct ? pAct.nombre : '' }, e || {}), async o => {
+    const nom = o.padre.trim(); delete o.padre;
+    const auto = o.auto; delete o.auto;
+    let p = padres.find(x => String(x.nombre).toLowerCase() === nom.toLowerCase());
+    if (!p) p = await api('guardar', c.hoja, { nombre: nom, estado: 'Siguiendo', tipo: /youtu/i.test(o.url || '') ? 'Canal YouTube' : 'Trader', creado: D.hoy });
+    o.padre_id = p.id; o.coleccion = k; if (!e) o.creado = D.hoy;
+    if (o.tema && temas('general').indexOf(o.tema) < 0) await api('guardar', 'Temas', { ambito: 'general', nombre: o.tema, orden: temas('general').length + 1 });
+    const r = await guardar('Episodios', o);
+    EPI = r.id; render();
+    if (auto) lanzarIA(r.id, '');
+  }, e ? () => { EPI = null; borrar('Episodios', e.id); } : null);
+}
+function vEpisodio(id) {
+  const e = D.Episodios.find(x => x.id === id);
+  if (!e) { EPI = null; return vInicio(); }
+  const c = COL[e.coleccion], p = (D[c.hoja] || []).find(x => x.id === e.padre_id) || {};
+  let h = `<div class="row sp" style="margin-bottom:8px"><button class="btn sm sec" onclick="EPI=null;vista='${e.coleccion}';DET='${p.id || ''}';render()">\u2190 ${esc(p.nombre || c.n)}</button>
+    <span class="row"><button class="star" onclick="favEpisodio('${e.id}')">${e.favorito === 'si' ? '\u2b50' : '\u2606'}</button><button class="btn sm" onclick="formEpisodio('${e.coleccion}','${e.id}')">\u270f\ufe0f Editar</button></span></div>
+    <div class="card"><h2>${c.hijos.ic} ${esc(e.titulo)}</h2><div class="mut">${esc(p.nombre || '')}</div>
+    ${e.numero !== '' && e.numero != null ? `<span class="tag">n\u00ba ${esc(e.numero)}</span>` : ''}${e.invitado ? `<span class="tag">con ${esc(e.invitado)}</span>` : ''}${e.fecha ? `<span class="tag">${ff(e.fecha)}</span>` : ''}${e.duracion ? `<span class="tag">${esc(e.duracion)}</span>` : ''}${e.estado ? `<span class="tag">${esc(e.estado)}</span>` : ''}${e.valoracion ? `<span class="tag">${'\u2b50'.repeat(Number(e.valoracion) || 0)}</span>` : ''}
+    ${e.tema ? `<span class="tag a">${esc(e.tema)}</span>` : ''}
+    ${e.miniatura ? `<div class="kimg" data-src="${esc(e.miniatura)}" onclick="ampliar(this.dataset.src)" ondragover="event.preventDefault();this.classList.add('sobre')" ondragleave="this.classList.remove('sobre')" ondrop="this.classList.remove('sobre');kDrop(event,'epi:${e.id}')"><img src="${esc(e.miniatura)}" referrerpolicy="no-referrer" onerror="this.style.opacity=.3"><span class="klupa">🔍 Ampliar</span><button class="kcam" title="Cambiar imagen" onclick="event.stopPropagation();kPanel('epi:${e.id}')">📷</button></div>` : `<div style="margin-top:10px"><button class="btn sm sec" onclick="kPanel('epi:${e.id}')">📷 Poner imagen</button></div>`}
+    <div class="row" style="margin-top:10px">${e.url ? `<a class="btn sm sec" target="_blank" href="${esc(url(e.url))}">${/youtu/i.test(e.url) ? '▶️ Ver vídeo' : '↗ Abrir'}</a>` : ''}</div>
+    ${e.descripcion ? `<details style="margin-top:10px"><summary class="mut" style="cursor:pointer">Descripci\u00f3n publicada</summary><div class="txt mut" style="margin-top:6px">${esc(e.descripcion)}</div></details>` : ''}</div>`;
+  return h + bloqueApuntes('episodio', e.id);
+}
+function favEpisodio(id) {
+  const e = D.Episodios.find(x => x.id === id); e.favorito = e.favorito === 'si' ? '' : 'si'; render();
+  google.script.run.withFailureHandler(err).guardar('Episodios', { id, favorito: e.favorito });
+}
+
+/* ---------- \u2728 Enlaces e IA ---------- */
+let RELL = '';
+async function rellenarEnlace(k) {
+  const u = $('#f_url') ? $('#f_url').value.trim() : '';
+  if (!u || u === RELL) return;
+  RELL = u;
+  $('#prevEnlace').innerHTML = `<div class="mut" style="margin-top:6px">\u23f3 Leyendo el enlace${D.tieneClave ? ' y pidiendo el tema a Gemini' : ''}\u2026</div>`;
+  let d;
+  try { d = await api('datosEnlace', u, k); } catch (e) { $('#prevEnlace').innerHTML = '<div class="mut">No he podido leer el enlace.</div>'; RELL = ''; return; }
+  if (!$('#f_url')) return;
+  const pon = (campo, val, siempre) => { const el = $('#f_' + campo); if (el && val !== '' && val != null && (siempre || !el.value.trim())) el.value = val; };
+  pon('titulo', d.titulo, true); pon('padre', d.canal); pon('fecha', d.fecha, true); pon('duracion', d.duracion, true);
+  pon('descripcion', d.descripcion, true); pon('tema', d.tema); pon('invitado', d.invitado); pon('numero', d.numero);
+  FORM.extra.miniatura = d.miniatura || '';
+  const nuevoCanal = d.canal && !datos(k).some(p => String(p.nombre).toLowerCase() === String(d.canal).toLowerCase());
+  $('#prevEnlace').innerHTML = `<div class="row" style="margin-top:8px;flex-wrap:nowrap;align-items:flex-start">${d.miniatura ? `<img src="${esc(d.miniatura)}" style="width:110px;border-radius:8px;flex:0 0 auto" onerror="this.remove()">` : ''}
+    <div class="mut">${d.titulo ? '\u2705 Datos rellenados.' : '\u26a0\ufe0f No he sacado casi nada de ese enlace: rell\u00e9nalo a mano.'}${diagHTML(d)}${nuevoCanal ? `<br>Se creará el canal <b>${esc(d.canal)}</b>.` : ''}${d.tema ? `<br>Tema propuesto: <b>${esc(d.tema)}</b>` : ''}${d.avisoIA ? '<br>\u26a0\ufe0f ' + esc(d.avisoIA) : ''}</div></div>`;
+}
+function diagHTML(d) {
+  const L = d.diag || []; if (!L.length) return '';
+  const sinApi = L.some(x => /no activada/.test(x)) && /youtu/i.test(d.url || '');
+  return (sinApi && !d.fecha ? '<br>\ud83d\udca1 Activa la <b>API de YouTube</b> en Apps Script (Servicios \u2192 YouTube Data API v3) para que salga todo.' : '') +
+    `<details style="margin-top:4px"><summary style="cursor:pointer">Detalles t\u00e9cnicos</summary>${L.map(x => '\u2022 ' + esc(x)).join('<br>')}</details>`;
+}
+async function rellenarCanal(k) {
+  const u = $('#f_url') ? $('#f_url').value.trim() : '';
+  if (!u || u === RELL) return;
+  RELL = u;
+  $('#prevEnlace').innerHTML = `<div class="mut" style="margin-top:6px">\u23f3 Leyendo el enlace\u2026</div>`;
+  let d;
+  try { d = await api('datosEnlace', u, k); } catch (e) { $('#prevEnlace').innerHTML = '<div class="mut">No he podido leer el enlace.</div>'; RELL = ''; return; }
+  if (!$('#f_url')) return;
+  const pon = (campo, val) => { const el = $('#f_' + campo); if (el && val && !el.value.trim()) el.value = val; };
+  const nombre = String(d.canal || d.titulo || '')
+    .replace(/^\s*(Spotify|iVoox|YouTube|Apple Podcasts|Podimo)\s*[\u2013\u2014\-:|]\s*/i, '')
+    .replace(/\s*[|\u00b7\u2013\u2014\-]\s*(Podcast\s+(on|en)\s+\S+.*|Escuchar.*|YouTube|Spotify|iVoox|Apple Podcasts|Podimo|Podcast)\s*$/i, '')
+    .replace(/\s*(Podcast\s+(on|en)\s+\S+|en iVoox)\s*$/i, '').trim();
+  pon('nombre', nombre); pon('tema', d.tema); pon('notas', d.descripcion);
+  if (/youtu/i.test(u) && $('#f_tipo')) $('#f_tipo').value = 'Canal YouTube';
+  else if (/t\.me\//i.test(u) && $('#f_tipo')) $('#f_tipo').value = 'Telegram';
+  if (k === 'podcasts') {
+    const host = (u.match(/^(?:https?:\/\/)?([^\/]+)/i) || [])[1] || '';
+    const plat = [['spotify', 'Spotify'], ['ivoox', 'iVoox'], ['apple', 'Apple Podcasts'], ['youtube', 'YouTube'], ['podimo', 'Podimo'], ['audible', 'Audible']].find(x => host.indexOf(x[0]) >= 0);
+    if (plat) pon('plataforma', plat[1]);
+  }
+  $('#prevEnlace').innerHTML = `<div class="row" style="margin-top:8px;flex-wrap:nowrap;align-items:flex-start">${d.miniatura ? `<img src="${esc(d.miniatura)}" style="width:70px;border-radius:8px;flex:0 0 auto" onerror="this.remove()">` : ''}<div class="mut">${nombre ? '\u2705 Datos rellenados.' : '\u26a0\ufe0f No he sacado el nombre: escr\u00edbelo a mano.'}${diagHTML(d)}${d.tema ? '<br>Tema propuesto: <b>' + esc(d.tema) + '</b>' : ''}</div></div>`;
+}
+function dialogoIA(id) {
+  if (!D.tieneClave) { ajustesIA(); toast('Primero pon tu clave de Gemini'); return; }
+  const e = D.Episodios.find(x => x.id === id);
+  const video = /youtu/.test(String(e.url));
+  $('#modal').innerHTML = `<div class="ov" onclick="if(event.target===this)cerrar()"><div class="modal"><h2 style="margin:0 0 6px">\u2728 Resumen con Gemini</h2>
+    <p class="mut">Usa tu prompt "${esc(datosPadre('episodio', id).nombrePrompt)}" y el mismo importador, as\u00ed que queda igual que si lo pegaras t\u00fa. ${video ? 'Gemini ver\u00e1 el v\u00eddeo completo.' : 'Gemini no puede escuchar el audio desde el enlace: <b>pega la transcripci\u00f3n</b>; si no, lo har\u00e1 solo con la descripci\u00f3n.'}</p>
+    <label class="f">Transcripci\u00f3n ${video ? '(opcional)' : '(recomendado)'}</label><textarea id="iaTrans" rows="${video ? 3 : 7}" placeholder="Pega aqu\u00ed la transcripci\u00f3n\u2026"></textarea>
+    <div class="row sp" style="margin-top:14px"><span class="mut">Puede tardar 1-2 minutos.</span><div class="row"><button class="btn sec" onclick="cerrar()">Cancelar</button><button class="btn ac" onclick="lanzarIA('${id}', $('#iaTrans').value)">\u2728 Generar</button></div></div></div></div>`;
+}
+async function lanzarIA(id, trans) {
+  const e = D.Episodios.find(x => x.id === id) || {};
+  const prompt = promptRelleno('episodio', id);
+  if (!prompt) { toast('No hay prompt de resumen: ejecuta setup'); return; }
+  $('#modal').innerHTML = `<div class="ov"><div class="modal" style="text-align:center"><div style="font-size:40px">\u2728</div><h2 style="justify-content:center">Gemini est\u00e1 ${trans ? 'leyendo la transcripción' : /youtu/.test(String(e.url)) ? 'viendo el vídeo' : 'preparando el resumen'}\u2026</h2><p class="mut">Puede tardar uno o dos minutos. No cierres la app.</p></div></div>`;
+  try {
+    const r = await api('resumirConIA', id, prompt, trans || '');
+    const n = await hacerImportar('episodio', id, r.texto, 'Gemini', true);
+    if (!n) { cerrar(); formApunteL('episodio', id, null, 'otros'); setTimeout(() => { $('#f_texto').value = r.texto; $('#f_por').value = 'Gemini'; }, 50); toast('Gemini no respet\u00f3 el formato: revisa y guarda el texto'); }
+    else toast(`\u2705 ${n} apartados (${r.modelo})`);
+  } catch (err) {
+    const msg = String(err && err.message ? err.message : err);
+    $('#modal').innerHTML = `<div class="ov" onclick="if(event.target===this)cerrar()"><div class="modal"><h2 style="margin:0 0 6px">\u26a0\ufe0f No se ha podido hacer el resumen</h2>
+      <p>${/saturado|503|demand/i.test(msg) ? 'Gemini est\u00e1 saturado en este momento (pasa a ratos, suele durar poco). Prueba otra vez en unos minutos.' : /l\u00edmite|429|quota/i.test(msg) ? 'Has llegado al l\u00edmite gratuito de Gemini por ahora. Prueba m\u00e1s tarde.' : 'Gemini ha devuelto un error.'}</p>
+      <details><summary class="mut" style="cursor:pointer">Detalle t\u00e9cnico</summary><div class="mut" style="margin-top:6px;word-break:break-word">${esc(msg)}</div></details>
+      <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="btn sec" onclick="cerrar()">Cerrar</button><button class="btn ac" id="btnReint">\ud83d\udd04 Reintentar</button></div></div></div>`;
+    $('#btnReint').onclick = () => lanzarIA(id, trans);
+  }
+}
+function ajustesIA() {
+  $('#modal').innerHTML = `<div class="ov" onclick="if(event.target===this)cerrar()"><div class="modal"><h2 style="margin:0 0 6px">\u2699\ufe0f Ajustes de IA (Gemini)</h2>
+    <p class="mut">Estado: ${D.tieneClave ? '\u2705 clave guardada' : '\u274c sin clave'}.</p>
+    <ol class="mut" style="padding-left:18px;line-height:1.6"><li>Entra en <a target="_blank" href="https:\/\/aistudio.google.com/apikey">aistudio.google.com/apikey</a> con tu cuenta de Google.</li><li>Pulsa <b>Create API key</b> (crear clave) y c\u00f3piala.</li><li>P\u00e9gala aqu\u00ed y guarda.</li></ol>
+    <label class="f">Clave de API de Gemini</label><input id="gk" type="password" placeholder="${D.tieneClave ? '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022 (d\u00e9jalo vac\u00edo y pulsa Quitar para borrarla)' : 'AIza\u2026'}">
+    <p class="mut">La clave se guarda en las propiedades privadas de tu script, no en la hoja. La app elige sola el modelo Flash m\u00e1s reciente.</p>
+    <div class="row sp" style="margin-top:12px">${D.tieneClave ? '<button class="btn sm da" onclick="guardarClave(true)">Quitar clave</button>' : '<span></span>'}<div class="row"><button class="btn sec" onclick="cerrar()">Cerrar</button><button class="btn ac" onclick="guardarClave()">Guardar</button></div></div></div></div>`;
+}
+async function guardarClave(quitar) {
+  const k = quitar ? '' : $('#gk').value.trim();
+  if (!quitar && !k) { toast('Pega la clave'); return; }
+  toast('Comprobando la clave\u2026');
+  try { const m = await api('guardarClaveGemini', k); cerrar(); toast(quitar ? 'Clave quitada' : '\u2705 Conectado a ' + m); await recargar(); } catch (e) { }
+}
+
+/* ---------- Res\u00famenes por apartados (como en la Biblioteca) ---------- */
+let FS = 16, MODO = 'normal';
+try { FS = Number(localStorage.getItem('conoc_fs')) || 16; MODO = localStorage.getItem('conoc_modo') || 'normal'; } catch (e) { }
+function tamLetra(d) { FS = Math.max(12, Math.min(26, FS + d)); try { localStorage.setItem('conoc_fs', FS); } catch (e) { } render(); }
+function modoVista(m) { MODO = m; try { localStorage.setItem('conoc_modo', m); } catch (e) { } document.body.classList.remove('grande', 'completa'); if (m !== 'normal') document.body.classList.add(m); render(); }
+function promptActual(nombre) {
+  const vs = D.PromptsResumen.filter(p => p.nombre === nombre).sort((a, b) => (Number(b.version) || 0) - (Number(a.version) || 0));
+  return vs[0] || null;
+}
+function datosPadre(pt, pid) {
+  if (pt === 'episodio') {
+    const e = D.Episodios.find(x => x.id === pid) || {}; const c = COL[e.coleccion] || {}; const p = (D[c.hoja] || []).find(x => x.id === e.padre_id) || {};
+    const yt = /youtu/.test(String(e.url));
+    return { nombrePrompt: yt ? 'Resumen de vídeo' : p.tipo === 'Podcast' ? 'Resumen de podcast' : 'Resumen de contenido', titulo: e.titulo, canal: p.nombre, enlace: e.url, duracion: e.duracion, invitado: e.invitado, fuente: p.nombre, video: yt };
+  }
+  const f = D.Fichas.find(x => x.id === pid) || {};
+  return { nombrePrompt: 'Resumen de contenido', titulo: f.titulo, fuente: f.fuente, enlace: f.url };
+}
+function promptRelleno(pt, pid) {
+  const d = datosPadre(pt, pid), p = promptActual(d.nombrePrompt);
+  if (!p) return '';
+  const r = (s, v) => v ? s.split(v[0]).join(v[1]) : s;
+  let t = String(p.texto);
+  [['[t\u00edtulo]', d.titulo], ['[canal]', d.canal], ['[enlace]', d.enlace], ['[duraci\u00f3n]', d.duracion], ['[invitado]', d.invitado], ['[fuente]', d.fuente]].forEach(x => { if (x[1]) t = t.split(x[0]).join(x[1]); });
+  return t;
+}
+function copiarPrompt(pt, pid) {
+  const t = promptRelleno(pt, pid);
+  if (!t) { toast('No hay prompt de resumen. Ejecuta setup en Apps Script.'); return; }
+  copiar(t);
+}
+function bloqueApuntes(pt, pid) {
+  const ap = D.Apuntes.filter(a => a.padre_tipo === pt && a.padre_id === pid);
+  const porTipo = {}; ap.forEach(a => (porTipo[a.tipo] = porTipo[a.tipo] || []).push(a));
+  const d = datosPadre(pt, pid);
+  let h = `<div class="barraRes"><div class="row"><button class="btnTierra" onclick="copiarPrompt('${pt}','${pid}')">\ud83e\udde0 Copiar prompt de resumen</button><button class="btnTierra" onclick="dialogoImportar('${pt}','${pid}')">\ud83d\udce5 Importar resumen</button>${pt === 'episodio' ? `<button class="btnTierra" onclick="dialogoIA('${pid}')">\u2728 Con Gemini</button>` : ''}</div>
+    <div class="row"><span class="seg"><button onclick="tamLetra(-1)">A\u2212</button><button onclick="tamLetra(1)">A+</button></span>
+    <span class="seg">${[['normal', '\u25ad Normal'], ['grande', '\ud83d\udfea Grande'], ['completa', '\u26f6 Completa']].map(m => `<button class="${MODO === m[0] ? 'on' : ''}" onclick="modoVista('${m[0]}')">${m[1]}</button>`).join('')}</span></div></div>`;
+  h += `<div style="font-size:${FS}px">`;
+  const tipos = SECC.map(s => s[0]).filter(t => t !== 'otros' || porTipo[t]).concat(Object.keys(porTipo).filter(t => !SECN[t]));
+  if (!ap.length) h += `<div class="mut" style="margin:0 2px 10px">A\u00fan no hay resumen. Pulsa <b>\ud83e\udde0 Copiar prompt de resumen</b>, p\u00e9galo en Claude, ChatGPT o Gemini${d.video ? ' (o usa <b>\u2728 Con Gemini</b>)' : ''} y luego <b>\ud83d\udce5 Importar resumen</b> con la respuesta.</div>`;
+  tipos.forEach(t => {
+    const lista = (porTipo[t] || []).sort((a, b) => (Number(a.orden) || 0) - (Number(b.orden) || 0));
+    if (!lista.length) { h += `<details class="acc vacio"><summary>${SECN[t]}</summary><div class="cuerpo"><span class="mut">Vac\u00edo.</span> ${t === 'infografia' ? `<button class="btn sm ac" onclick="kPanel('apn:${pt}:${pid}')">📷 Poner imagen</button> ` : ''}<button class="btn sm sec" onclick="formApunteL('${pt}','${pid}',null,'${t}')">+ A\u00f1adir</button></div></details>`; return; }
+    h += `<details class="acc"${t === 'idea_central' ? ' open' : ''}><summary>${SECN[t] || '\ud83d\uddc2\ufe0f ' + esc(t)}</summary><div class="cuerpo">`;
+    lista.forEach(a => {
+      h += (a.titulo ? `<div class="tit" style="margin-top:6px">${esc(a.titulo)}</div>` : '') + seccionHTML(t, a.texto);
+      h += `<div class="row" style="justify-content:flex-end;margin-top:6px">${a.por ? `<span class="tag">${esc(a.por)}</span>` : ''}${a.ref ? `<span class="tag">${esc(a.ref)}</span>` : ''}${t === 'infografia' ? `<button class="btn sm sec" onclick="kPanel('ap:${a.id}')">📷 Cambiar imagen</button>` : ''}<button class="btn sm sec" onclick="formApunteL('${pt}','${pid}','${a.id}')">\u270f\ufe0f Editar</button></div>`;
+    });
+    if (t === 'nota') h += `<button class="btn sm sec" onclick="formApunteL('${pt}','${pid}',null,'nota')">+ Otra nota</button>`;
+    h += `</div></details>`;
+  });
+  h += `<div class="row" style="margin-top:6px"><button class="btn sm sec" onclick="formApunteL('${pt}','${pid}',null,'nota')">\ud83d\udccc + Nota m\u00eda</button></div></div>`;
+  return h;
+}
+function seccionHTML(t, texto) {
+  const s = String(texto || '');
+  if (t === 'infografia' && /^https?:\S+$/i.test(s.trim())) return `<img src="${esc(s.trim())}" data-src="${esc(s.trim())}" referrerpolicy="no-referrer" onclick="ampliar(this.dataset.src)" title="Ampliar" style="max-width:100%;border-radius:12px;cursor:zoom-in;display:block">`;
+  if (t === 'idea_central') return `<div style="font-size:1.15em;font-weight:600;line-height:1.45">${esc(s.replace(/^\*\*|\*\*$/g, ''))}</div>`;
+  if (t === 'mapa') {
+    const m = s.match(/```[a-z]*\n([\s\S]*?)```/); const cod = m ? m[1].trim() : s.trim();
+    const i = CODES.push(cod) - 1;
+    return `<div class="row" style="justify-content:flex-end;margin-bottom:4px"><button class="btn sm ac" onclick="copiarCodigo(${i})">\ud83d\udccb Copiar para XMind</button></div><pre class="code">${esc(cod)}</pre>`;
+  }
+  if (t === 'flashcards') {
+    const lin = s.split('\n').map(l => l.replace(/^```.*$/, '').trim()).filter(l => l.indexOf(';') > 0);
+    if (lin.length) {
+      const i = CODES.push(lin.join('\n')) - 1;
+      return `<div class="row" style="justify-content:flex-end"><button class="btn sm ac" onclick="copiarCodigo(${i})">\ud83d\udccb Copiar para Anki / Quizlet</button></div>` +
+        lin.map((l, n) => { const k = l.indexOf(';'); return `<details class="flash"><summary style="cursor:pointer"><b>${n + 1}.</b> ${esc(l.slice(0, k).replace(/^[-*\d.)\s]+/, ''))}</summary><div style="margin-top:6px;color:#047857">${esc(l.slice(k + 1))}</div></details>`; }).join('');
+    }
+  }
+  return md(s);
+}
+
+/* Importador: reparte la respuesta de la IA en apartados */
+const quitarAc = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function tipoDeTitulo(tit) {
+  const t = quitarAc(tit);
+  const R = [['regla', 'reglas'], ['infograf', 'infografia'], ['ficha', 'ficha'], ['resumen por', 'partes'], ['partes', 'partes'], ['capitulo', 'partes'], ['ensenanza', 'ensenanzas'], ['leccion', 'ensenanzas'], ['frase', 'frases'], ['cita', 'frases'],
+    ['concepto', 'conceptos'], ['modelo', 'conceptos'], ['critica', 'critica'], ['plan', 'plan'], ['mapa', 'mapa'], ['autoeval', 'autoevaluacion'], ['flash', 'flashcards'], ['comic', 'comic'], ['vineta', 'comic'],
+    ['historia', 'historias'], ['ejemplo', 'historias'], ['cuento', 'historias'], ['fabula', 'historias'], ['recurso', 'recomendados'], ['recomend', 'recomendados'], ['libros', 'recomendados'], ['idea central', 'idea_central'], ['resumen', 'partes']];
+  for (const r of R) if (t.indexOf(r[0]) >= 0) return r[1];
+  return 'otros';
+}
+function parsearResumen(txt) {
+  const L = String(txt).replace(/\r/g, '').split('\n');
+  const secs = []; let act = null, enCodigo = false;
+  L.forEach(l => {
+    if (/^\s*```/.test(l)) enCodigo = !enCodigo;
+    const m = !enCodigo && l.match(/^\s*#{1,3}\s*(\d{1,2})\s*[.)\-:]\s*(.+?)\s*#*\s*$/);
+    if (m) { act = { titulo: m[2].replace(/^[^A-Za-z\u00c1\u00c9\u00cd\u00d3\u00da\u00e1\u00e9\u00ed\u00f3\u00fa\u00d1\u00f1\u00bf\u00a1]+/, '').trim(), lineas: [] }; secs.push(act); return; }
+    if (act) act.lineas.push(l);
+  });
+  const S = {}; const otros = [];
+  secs.forEach(s => { const t = tipoDeTitulo(s.titulo); const cuerpo = s.lineas.join('\n').trim(); if (!cuerpo) return; if (t === 'otros') otros.push({ titulo: s.titulo, texto: cuerpo }); else S[t] = (S[t] ? S[t] + '\n\n' : '') + cuerpo; });
+  const out = [];
+  if (S.ficha) {
+    const m = S.ficha.match(/^\s*[-*]?\s*\**\s*idea central[^:\n]*:\**\s*(.+)$/im);
+    if (m) out.push({ tipo: 'idea_central', texto: m[1].replace(/\*\*/g, '').trim() });
+  }
+  if (S.idea_central) out.push({ tipo: 'idea_central', texto: S.idea_central.replace(/\*\*/g, '').trim() });
+  const res = [S.ficha ? '### \ud83d\udcc7 Ficha r\u00e1pida\n' + S.ficha : '', S.partes ? '### \ud83e\udded Resumen por partes\n' + S.partes : '', S.critica ? '### \u2696\ufe0f Cr\u00edtica\n' + S.critica : ''].filter(Boolean).join('\n\n');
+  if (res) out.push({ tipo: 'resumen', texto: res });
+  ['infografia', 'reglas', 'ensenanzas', 'conceptos', 'frases', 'historias', 'plan', 'mapa', 'autoevaluacion', 'flashcards', 'comic', 'recomendados'].forEach(t => { if (S[t]) out.push({ tipo: t, texto: S[t] }); });
+  otros.forEach(o => out.push({ tipo: 'otros', titulo: o.titulo, texto: o.texto }));
+  const ics = out.filter(o => o.tipo === 'idea_central'); if (ics.length > 1) out.splice(out.indexOf(ics[1]), 1);
+  return out;
+}
+function dialogoImportar(pt, pid) {
+  $('#modal').innerHTML = `<div class="ov" onclick="if(event.target===this)cerrar()"><div class="modal"><h2 style="margin:0 0 6px">\ud83d\udce5 Importar resumen</h2>
+    <p class="mut">Pega la respuesta completa de la IA (con los apartados "## 1. \u2026", "## 2. \u2026"). La app la reparte en sus secciones.</p>
+    <textarea id="impTxt" rows="14" class="mono" placeholder="## 1. \ud83d\udcc7 Ficha r\u00e1pida&#10;\u2026"></textarea>
+    <div class="grid2"><div><label class="f">Hecho con</label><select id="impIA">${['Claude', 'ChatGPT', 'Gemini', 'Copilot', 'Otra'].map(x => `<option>${x}</option>`).join('')}</select></div>
+    <div><label class="f">&nbsp;</label><label class="row" style="gap:8px;cursor:pointer"><input type="checkbox" id="impRepl" style="width:auto" checked> <span>Sustituir lo importado antes</span></label></div></div>
+    <div id="impPrev" class="mut" style="margin-top:8px"></div>
+    <div class="row sp" style="margin-top:14px"><button class="btn sm sec" onclick="previaImportar()">\ud83d\udc41 Revisar</button><div class="row"><button class="btn sec" onclick="cerrar()">Cancelar</button><button class="btn ac" onclick="hacerImportar('${pt}','${pid}')">\ud83d\udce5 Importar</button></div></div></div></div>`;
+  $('#impTxt').focus();
+}
+function previaImportar() {
+  const r = parsearResumen($('#impTxt').value);
+  $('#impPrev').innerHTML = r.length ? 'Se importar\u00e1n: ' + r.map(x => SECN[x.tipo] ? SECN[x.tipo] : x.tipo).join(' \u00b7 ') : '\u26a0\ufe0f No encuentro apartados numerados ("## 1. \u2026").';
+}
+async function hacerImportar(pt, pid, texto, ia, repl) {
+  const txt = texto != null ? texto : $('#impTxt').value;
+  const por = ia || $('#impIA').value, reemplazar = repl != null ? repl : $('#impRepl').checked;
+  const lista = parsearResumen(txt).map(x => Object.assign(x, { por }));
+  if (!lista.length) { if ($('#impPrev')) $('#impPrev').innerHTML = '\u26a0\ufe0f No encuentro apartados numerados ("## 1. \u2026"). \u00bfHas pegado la respuesta completa?'; else toast('\u26a0\ufe0f La respuesta no trae apartados numerados'); return 0; }
+  cerrar(); toast('Importando\u2026');
+  await api('importarApuntes', pt, pid, lista, reemplazar);
+  toast(`\u2705 ${lista.length} apartados importados`); await recargar();
+  return lista.length;
+}
+function formApunteL(pt, pid, id, tipo) {
+  const a = id ? D.Apuntes.find(x => x.id === id) : null;
+  const t0 = a ? a.tipo : tipo;
+  formulario((SECN[t0] || 'Apartado') + (a ? '' : ' \u2014 nuevo'), [
+    { k: 'titulo', l: 'T\u00edtulo (opcional)', full: 1 }, { k: 'ref', l: pt === 'episodio' ? 'Minuto' : 'Referencia' }, { k: 'por', l: 'Hecho por', list: ['Juan Diego', 'Claude', 'ChatGPT', 'Gemini'], d: 'Juan Diego' },
+    { k: 'texto', l: t0 === 'infografia' ? 'Enlace de la imagen (o texto)' : 'Contenido (admite ### t\u00edtulos, **negrita**, listas, tablas y bloques ```)', t: 'textarea', rows: 16, mono: 1, req: 1 }
+  ], a || {}, o => {
+    o.padre_tipo = pt; o.padre_id = pid; o.tipo = t0;
+    if (!a) { o.fecha = D.hoy; o.orden = D.Apuntes.filter(x => x.padre_id === pid && x.tipo === t0).length + 1; }
+    guardar('Apuntes', o);
+  }, a ? () => borrar('Apuntes', a.id) : null);
+}
+
+/* Prompts de resumen (versionados) */
+function cardPrompts() {
+  const nombres = [...new Set(D.PromptsResumen.map(p => p.nombre))];
+  return `<div class="card"><h2>\ud83e\udde0 Prompts de resumen</h2>${nombres.length ? nombres.map(n => { const p = promptActual(n); return `<div class="item" style="cursor:default"><div class="grow"><div class="tit">${esc(n)}</div><span class="tag">v${esc(p.version)}</span><span class="tag">${ff(p.fecha)}</span>${p.notas ? `<div class="mut">${esc(p.notas)}</div>` : ''}</div>
+    <button class="btn sm sec" onclick="copiar(promptActual('${esc(n)}').texto)">\ud83d\udccb</button><button class="btn sm sec" onclick="verPrompt('${esc(n)}')">\ud83d\udc41</button><button class="btn sm" onclick="nuevaVersionPrompt('${esc(n)}')">\u270f\ufe0f Mejorar</button></div>`; }).join('')
+    : '<div class="vacio">Ejecuta <b>setup</b> en Apps Script para crear los prompts.</div>'}</div>`;
+}
+function verPrompt(n) {
+  const vs = D.PromptsResumen.filter(p => p.nombre === n).sort((a, b) => (Number(b.version) || 0) - (Number(a.version) || 0));
+  $('#modal').innerHTML = `<div class="ov" onclick="if(event.target===this)cerrar()"><div class="modal"><h2 style="margin:0 0 6px">\ud83e\udde0 ${esc(n)}</h2>
+    ${vs.map((p, i) => `<details class="acc" ${i === 0 ? 'open' : ''}><summary>v${esc(p.version)} \u00b7 ${ff(p.fecha)}${i === 0 ? ' (actual)' : ''}</summary><div class="cuerpo">${p.notas ? `<p class="mut">${esc(p.notas)}</p>` : ''}<pre class="code">${esc(p.texto)}</pre><button class="btn sm sec" onclick="copiar(D.PromptsResumen.find(x=>x.id==='${p.id}').texto)">\ud83d\udccb Copiar esta versi\u00f3n</button></div></details>`).join('')}
+    <div class="row" style="justify-content:flex-end"><button class="btn sec" onclick="cerrar()">Cerrar</button></div></div></div>`;
+}
+function nuevaVersionPrompt(n) {
+  const p = promptActual(n);
+  formulario('Nueva versi\u00f3n de "' + n + '"', [{ k: 'notas', l: 'Qu\u00e9 cambia en esta versi\u00f3n', full: 1 }, { k: 'texto', l: 'Prompt (no quites el bloque FORMATO: lo usa el importador)', t: 'textarea', rows: 22, mono: 1, req: 1 }],
+    { texto: p.texto }, o => guardar('PromptsResumen', { nombre: n, version: (Number(p.version) || 0) + 1, texto: o.texto, notas: o.notas, fecha: D.hoy }, '\u2705 Guardada v' + ((Number(p.version) || 0) + 1)));
+}
+
+/* ================= Arranque ================= */
+try { if (MODO !== 'normal') document.body.classList.add(MODO); } catch (e) { }
+</script>
+<script>
+/* ================= 🖼️ Imágenes: poner de cualquier forma y ver con zoom =================
+ * Destinos: epi:ID (miniatura del vídeo) · ap:ID (infografía) · apn:TIPO:PADRE (infografía nueva) · opa:ID / opd:ID (gráfico antes / después de la operación) · pru:ID (captura de la prueba del robot)
+ */
+function kZid(d){return 'cz_'+String(d).replace(/[^\w]/g,'_')}
+function kActual(d){const p=d.split(':');
+  if(p[0]==='epi'){const e=D.Episodios.find(x=>x.id===p[1]);return e?e.miniatura:''}
+  if(p[0]==='ap'){const a=D.Apuntes.find(x=>x.id===p[1]);return a&&/^https?:\S+$/i.test(String(a.texto).trim())?String(a.texto).trim():''}
+  if(p[0]==='opa'||p[0]==='opd'){const o=D.Operaciones.find(x=>x.id===p[1]);return o?(p[0]==='opa'?o.img_antes:o.img_despues):''}
+  if(p[0]==='pru'){const x=D.Pruebas.find(y=>y.id===p[1]);return x?x.img:''}
+  return ''}
+function kZona(d){const img=kActual(d),q="'"+d+"'";
+  return `<div class="czona" id="${kZid(d)}" tabindex="0" data-dest="${esc(d)}" onclick="kElegir(${q})" ondragover="event.preventDefault();this.classList.add('sobre')" ondragleave="this.classList.remove('sobre')" ondrop="kDrop(event,${q})">`+
+    (img?`<img src="${esc(img)}" referrerpolicy="no-referrer" onclick="event.stopPropagation();ampliar(this.src)" title="Ampliar">`:'')+
+    `<div class="czt"><b>🖼️</b>Arrastra aquí la imagen,<br>pégala con <b style="display:inline;font-size:13px">Ctrl+V</b> o toca para elegirla</div></div>`+
+    `<div class="czb"><button type="button" class="btn sm sec" onclick="kElegir(${q})">📁 Subir</button><button type="button" class="btn sm sec" onclick="kElegir(${q},1)">📸 Foto</button><button type="button" class="btn sm sec" onclick="kPegarBoton(${q})">📋 Pegar</button>${img?`<button type="button" class="btn sm sec" onclick="kPoner(${q},'')">✕ Quitar</button>`:''}</div>`+
+    `<div class="czu"><input id="${kZid(d)}_url" placeholder="…o pega el enlace de la imagen, del vídeo o de la página"><button type="button" class="btn sm sec" onclick="kUrl(${q},document.getElementById('${kZid(d)}_url').value)">🔗 Traer</button></div>`}
+function kPanel(d){const t={epi:'Imagen del vídeo',ap:'Imagen de la infografía',apn:'Imagen de la infografía',opa:'Gráfico antes de entrar',opd:'Gráfico después (resultado)',pru:'Captura de la prueba'}[d.split(':')[0]]||'Imagen';
+  $('#modal').innerHTML=`<div class="ov" onclick="if(event.target===this)cerrar()"><div class="modal"><h2 style="margin:0 0 6px">📷 ${t}</h2>${kZona(d)}<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn sec" onclick="cerrar()">Cerrar</button></div></div></div>`;
+  setTimeout(()=>{const z=$('#'+kZid(d));if(z)z.focus()},60)}
+async function kPoner(d,u){
+  const p=d.split(':'),z=$('#'+kZid(d));
+  try{
+    toast('Guardando…');
+    if(p[0]==='epi')await api('guardar','Episodios',{id:p[1],miniatura:u});
+    else if(p[0]==='ap'){if(u)await api('guardar','Apuntes',{id:p[1],texto:u});else await api('borrar','Apuntes',p[1])}
+    else if(p[0]==='apn'){if(!u)return;await api('guardar','Apuntes',{padre_tipo:p[1],padre_id:p[2],tipo:'infografia',texto:u,fecha:D.hoy,orden:1,por:'Juan Diego'})}
+    else if(p[0]==='opa')await api('guardar','Operaciones',{id:p[1],img_antes:u});
+    else if(p[0]==='opd')await api('guardar','Operaciones',{id:p[1],img_despues:u});
+    else if(p[0]==='pru')await api('guardar','Pruebas',{id:p[1],img:u});
+    cerrar();await recargar();toast(u?'📷 Imagen guardada ✅':'Imagen quitada');
+  }catch(e){if(z)z.classList.remove('subiendo')}}
+var kOpLado='';
+function kElegir(d,camara){const i=document.createElement('input');i.type='file';i.accept='image/'+'*';if(camara)i.setAttribute('capture','environment');i.onchange=()=>{if(i.files[0])kSubir(d,i.files[0])};i.click()}
+function kImagenDe(dt){
+  if(!dt)return {};
+  const fs=[].slice.call(dt.files||[]).concat([].slice.call(dt.items||[]).filter(i=>i.kind==='file').map(i=>i.getAsFile()));
+  const f=fs.find(x=>x&&/^image\//.test(x.type));if(f)return {blob:f};
+  const html=dt.getData&&dt.getData('text/html')||'';const m=html.match(/<img[^>]+src=["']([^"']+)["']/i);
+  if(m&&/^https?:/i.test(m[1]))return {url:m[1].replace(/&amp;/g,'&')};
+  const t=(dt.getData&&(dt.getData('text/uri-list')||dt.getData('text/plain'))||'').trim().split('\n')[0];
+  if(/^https?:\S+$/i.test(t))return {url:t};return {}}
+function kDrop(ev,d){ev.preventDefault();ev.stopPropagation();ev.currentTarget.classList.remove('sobre');const x=kImagenDe(ev.dataTransfer);if(x.blob)return kSubir(d,x.blob);if(x.url)return kUrl(d,x.url);toast('Eso no parece una imagen')}
+function kReducir(blob,max){return new Promise((ok,ko)=>{const rd=new FileReader();rd.onerror=ko;rd.onload=()=>{const im=new Image();im.onerror=()=>ko(new Error('No se pudo leer la imagen'));
+  im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+    const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);cx.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85).split(',')[1])};im.src=rd.result};rd.readAsDataURL(blob)})}
+function kSubir(d,blob){const z=$('#'+kZid(d));if(z)z.classList.add('subiendo');toast('📤 Subiendo imagen…');
+  kReducir(blob,/^(ap|op|pru)/.test(d)?2400:1600).then(b64=>api('subirImagen',d.split(':')[0]+'-'+Date.now()+'.jpg','image/jpeg',b64)).then(u=>kPoner(d,u)).catch(()=>{if(z)z.classList.remove('subiendo')})}
+function kUrl(d,u){u=String(u||'').trim();if(!u)return toast('Pega un enlace');const z=$('#'+kZid(d));if(z)z.classList.add('subiendo');toast('🔗 Trayendo la imagen…');
+  api('imagenDeUrl',u).then(x=>kPoner(d,x)).catch(()=>{if(z)z.classList.remove('subiendo')})}
+function kPegarBoton(d){
+  const foco=()=>{const z=$('#'+kZid(d));if(z)z.focus();toast('Pulsa Ctrl+V (en el móvil: mantén pulsado el recuadro › Pegar)')};
+  if(!navigator.clipboard||!navigator.clipboard.read)return foco();
+  navigator.clipboard.read().then(items=>{
+    for(const it of items){const t=it.types.find(y=>/^image\//.test(y));if(t)return it.getType(t).then(b=>kSubir(d,b))}
+    return navigator.clipboard.readText().then(u=>{u=(u||'').trim();if(/^https?:/i.test(u))kUrl(d,u);else toast('En el portapapeles no hay ninguna imagen')})
+  }).catch(foco)}
+/* Ctrl+V: al recuadro abierto; si no hay ninguno, con un vídeo/episodio o un libro abierto va a su imagen */
+document.addEventListener('paste',ev=>{
+  const z=document.querySelector('#modal .czona'),a=document.activeElement;
+  if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')&&!(z&&/_url$/.test(a.id)))return;
+  if(!z&&document.querySelector('#modal .ov'))return;
+  const x=kImagenDe(ev.clipboardData);if(!x.blob&&!x.url)return;
+  const d=z?z.dataset.dest:(EPI?'epi:'+EPI:(OPD?(kOpLado||'opa')+':'+OPD:''));if(!d)return;
+  if(!z&&!x.blob)return;
+  ev.preventDefault();if(x.blob)kSubir(d,x.blob);else kUrl(d,x.url)});
+
+/* ---------- Ver en grande con zoom ---------- */
+function kGrande(u){u=String(u||'');
+  if(/googleusercontent\.com\/d\//.test(u))return u.replace(/=w\d+(-h\d+)?$/,'')+'=w2400';
+  if(/drive\.google\.com\/thumbnail/.test(u))return u.replace(/sz=w\d+/,'sz=w2400');
+  if(/i\.ytimg\.com|img\.youtube\.com/.test(u))return u.replace(/\/(default|mqdefault|hqdefault|sddefault)\.jpg/,'/maxresdefault.jpg');
+  return u.replace(/-M\.jpg$/,'-L.jpg').replace(/zoom=\d/,'zoom=0')}
+function ampliar(u){zoomImg(kGrande(u),u)}
+var ZC={s:1,x:0,y:0,p:{},m0:null,tap:0};
+function zq(s){return document.querySelector(s)}
+function zoomImg(src,alt){
+  var z=zq('#zoomC');
+  if(!z){
+    z=document.createElement('div');z.id='zoomC';
+    z.innerHTML='<div class="zh">Pellizca o usa la rueda para ampliar · doble toque para acercar</div><img id="zoomI" referrerpolicy="no-referrer" draggable="false">'+
+      '<div class="zb zt"><a id="zoomA" target="_blank" title="Abrir original">↗</a><button onclick="zoomCerrar()">✕</button></div>'+
+      '<div class="zb zbot"><button onclick="zoomPaso(1/1.5)">−</button><button onclick="zoomReset()">⤢</button><button onclick="zoomPaso(1.5)">+</button></div>';
+    document.body.appendChild(z);
+    var I=z.querySelector('img');
+    z.addEventListener('pointerdown',function(e){if(e.target.closest('.zb'))return;z.setPointerCapture(e.pointerId);ZC.p[e.pointerId]={x:e.clientX,y:e.clientY};zoomInicioGesto()});
+    z.addEventListener('pointermove',function(e){if(!ZC.p[e.pointerId])return;ZC.p[e.pointerId]={x:e.clientX,y:e.clientY};zoomMover()});
+    var fin=function(e){
+      if(!ZC.p[e.pointerId])return;
+      var mov=ZC.m0&&Math.abs(e.clientX-ZC.m0.cx)+Math.abs(e.clientY-ZC.m0.cy)>8;
+      delete ZC.p[e.pointerId];zoomInicioGesto();
+      if(!Object.keys(ZC.p).length&&!mov){
+        var t=Date.now();
+        if(t-ZC.tap<320){ZC.tap=0;if(ZC.s>1.05)zoomReset();else zoomEn(2.5,e.clientX,e.clientY)}
+        else{ZC.tap=t;if(e.target===z)setTimeout(function(){if(ZC.tap===t&&ZC.s<=1.05)zoomCerrar()},330)}
+      }};
+    z.addEventListener('pointerup',fin);z.addEventListener('pointercancel',fin);
+    z.addEventListener('wheel',function(e){e.preventDefault();zoomEn(ZC.s*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY)},{passive:false});
+    I.addEventListener('load',function(){if(I.naturalWidth<=120&&alt&&I.src!==alt){I.src=alt;return}zoomReset()});
+    document.addEventListener('keydown',function(e){if(!zq('#zoomC.on'))return;e.stopImmediatePropagation();if(e.key==='Escape')zoomCerrar();if(e.key==='+'||e.key==='=')zoomPaso(1.5);if(e.key==='-')zoomPaso(1/1.5);if(e.key==='0')zoomReset()},true);
+  }
+  var I=zq('#zoomI');I.onerror=function(){I.onerror=null;if(alt&&I.src!==alt)I.src=alt};I.src=src;zq('#zoomA').href=src;
+  z.classList.add('on');zoomReset()}
+function zoomCerrar(){var z=zq('#zoomC');if(z)z.classList.remove('on');ZC.p={}}
+function zoomAplicar(){
+  var I=zq('#zoomI');if(!I)return;
+  var w=I.offsetWidth,h=I.offsetHeight;
+  if(ZC.s<=1){ZC.s=1;ZC.x=0;ZC.y=0}
+  else{var mx=Math.max(0,(w*ZC.s-innerWidth)/2+40),my=Math.max(0,(h*ZC.s-innerHeight)/2+40);ZC.x=Math.min(mx,Math.max(-mx,ZC.x));ZC.y=Math.min(my,Math.max(-my,ZC.y))}
+  I.style.transform='translate('+(-w*ZC.s/2+ZC.x)+'px,'+(-h*ZC.s/2+ZC.y)+'px) scale('+ZC.s+')'}
+function zoomReset(){ZC.s=1;ZC.x=0;ZC.y=0;zoomAplicar()}
+function zoomEn(ns,cx,cy){ns=Math.min(8,Math.max(1,ns));
+  var ox=cx-innerWidth/2-ZC.x,oy=cy-innerHeight/2-ZC.y,k=ns/ZC.s;
+  ZC.x-=ox*(k-1);ZC.y-=oy*(k-1);ZC.s=ns;zoomAplicar()}
+function zoomPaso(f){zoomEn(ZC.s*f,innerWidth/2,innerHeight/2)}
+function zoomPuntos(){return Object.keys(ZC.p).map(function(k){return ZC.p[k]})}
+function zoomInicioGesto(){var P=zoomPuntos();if(!P.length){ZC.m0=null;return}
+  var cx=P.reduce(function(a,p){return a+p.x},0)/P.length,cy=P.reduce(function(a,p){return a+p.y},0)/P.length;
+  ZC.m0={cx:cx,cy:cy,x:ZC.x,y:ZC.y,s:ZC.s,d:P.length>1?Math.hypot(P[0].x-P[1].x,P[0].y-P[1].y):0}}
+function zoomMover(){var P=zoomPuntos(),m=ZC.m0;if(!m||!P.length)return;
+  var cx=P.reduce(function(a,p){return a+p.x},0)/P.length,cy=P.reduce(function(a,p){return a+p.y},0)/P.length;
+  if(P.length>1&&m.d){var ns=Math.min(8,Math.max(1,m.s*Math.hypot(P[0].x-P[1].x,P[0].y-P[1].y)/m.d)),k=ns/m.s;
+    var ox=m.cx-innerWidth/2-m.x,oy=m.cy-innerHeight/2-m.y;
+    ZC.s=ns;ZC.x=m.x-ox*(k-1)+(cx-m.cx);ZC.y=m.y-oy*(k-1)+(cy-m.cy)}
+  else if(ZC.s>1){ZC.x=m.x+cx-m.cx;ZC.y=m.y+cy-m.cy}
+  zoomAplicar()}
+</script>
+<script>
+/* =====================================================================
+   📈 TRADING: diario, estadísticas, cuentas, robots y sistemas
+   ===================================================================== */
+document.head.insertAdjacentHTML('beforeend', `<style>
+.pos{color:#047857}.neg{color:#b91c1c}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:10px 12px}
+.kpi b{display:block;font-size:20px;line-height:1.2}.kpi span{font-size:12px;color:var(--mut)}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.filtros select{width:auto;font-size:14px;padding:6px 8px}
+.mesnav{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:2px}
+.mesnav button{border:0;background:none;font-size:18px;padding:4px 10px;cursor:pointer;color:var(--tx)}
+.mesnav b{min-width:128px;text-align:center;font-size:14px;text-transform:capitalize}
+.cal{display:grid;grid-template-columns:repeat(7,1fr) 64px;gap:4px}
+.cal .h{font-size:11px;color:var(--mut);text-align:center;font-weight:600;padding-bottom:2px}
+.cal .d{background:#fff;border:1px solid var(--bd);border-radius:10px;min-height:58px;padding:4px 5px;cursor:pointer;font-size:12px;position:relative;overflow:hidden}
+.cal .d.fuera{opacity:.35}.cal .d.hoy{outline:2px solid var(--ac);outline-offset:-1px}
+.cal .d .n{font-weight:700;color:var(--mut)}.cal .d .m{font-weight:700;font-size:12.5px;margin-top:3px;white-space:nowrap}
+.cal .d .c{font-size:10.5px;color:var(--mut)}.cal .d .nt{position:absolute;right:4px;top:3px;font-size:11px}
+.cal .d.g{background:#ecfdf5;border-color:#a7f3d0}.cal .d.p{background:#fef2f2;border-color:#fecaca}
+.cal .s{background:#f1f0ec;border-radius:10px;padding:4px;font-size:11px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.cal .s b{font-size:12px}
+@media(max-width:520px){.cal{grid-template-columns:repeat(7,1fr)}.cal .s,.cal .hs{display:none}.cal .d{min-height:50px;padding:3px}.cal .d .m{font-size:10.5px}.cal .d .c{display:none}}
+.op .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:0 0 auto;background:#cbd5e1}
+.op .dot.g{background:#10b981}.op .dot.p{background:#ef4444}.op .dot.a{background:#f59e0b}
+.op .imp{font-weight:700;white-space:nowrap;text-align:right}.op .imp small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+table.ts{border-collapse:collapse;width:100%;font-size:13.5px}
+table.ts th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;border-bottom:1px solid var(--bd);padding:6px 4px}
+table.ts td{border-bottom:1px solid var(--bd);padding:6px 4px;vertical-align:top}
+table.ts td.r,table.ts th.r{text-align:right;white-space:nowrap}
+table.ts tr.cl{cursor:pointer}table.ts tr.cl:hover{background:#faf9f6}
+.barra{height:10px;background:#f1f0ec;border-radius:99px;overflow:hidden;margin:4px 0 2px}
+.barra i{display:block;height:100%;border-radius:99px;background:var(--ok)}
+.barra i.mal{background:var(--da)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:7px 2px;border-bottom:1px solid var(--bd);cursor:pointer}
+.chk input{width:20px;height:20px;flex:0 0 auto;margin-top:1px}
+.chk.on span{color:var(--mut);text-decoration:line-through}
+.imgs2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.imgs2 .kimg{max-width:none}
+.vacImg{border:2px dashed var(--bd);border-radius:12px;min-height:110px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;color:var(--mut);font-size:13px;cursor:pointer;text-align:center;padding:8px}
+.grande{font-size:26px;font-weight:800}
+svg.graf{width:100%;height:auto;display:block}
+@media(min-width:700px){.tabs{flex-wrap:wrap;overflow:visible}}
+</style>`);
+
+/* ---------- Utilidades de trading ---------- */
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const DIAS_S = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+function cuentaDe(id) { return D.Cuentas.find(c => String(c.id) === String(id)) || null; }
+function simb(mon) { return mon === 'USD' ? '$' : '€'; }
+function dinero(v, mon) { if (v === '' || v == null || isNaN(Number(v))) return '—'; const n = Math.round(Number(v) * 100) / 100; return (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + simb(mon); }
+function sdinero(v, mon) { const n = Number(v) || 0; return (n > 0 ? '+' : '') + dinero(n, mon); }
+function fR(r) { if (r === null || r === undefined || isNaN(r)) return '—'; const n = Math.round(r * 100) / 100; return (n > 0 ? '+' : n < 0 ? '−' : '') + String(Math.abs(n)).replace('.', ',') + ' R'; }
+function cl(v) { return Number(v) > 0 ? 'pos' : Number(v) < 0 ? 'neg' : ''; }
+function neto(o) { return (Number(num(o.resultado)) || 0) + (Number(num(o.comision)) || 0) + (Number(num(o.swap)) || 0); }
+function riesgoOp(o) { const r = Number(num(o.riesgo)); if (r) return Math.abs(r); const c = cuentaDe(o.cuenta_id); return c && Number(num(c.riesgo)) ? Math.abs(Number(num(c.riesgo))) : 0; }
+function rDe(o) { const r = riesgoOp(o); return r ? neto(o) / r : null; }
+function abierta(o) { return o.estado === 'Abierta'; }
+function diaOp(o) { return String(o.fecha_cierre || o.fecha || ''); }
+function ordOps(a, b) { return (String(b.fecha) + ' ' + String(b.hora)).localeCompare(String(a.fecha) + ' ' + String(a.hora)); }
+function monedaOp(o) { const c = cuentaDe(o.cuenta_id); return c ? c.moneda : 'EUR'; }
+function activos() { const s = new Set(temas('activos')); D.Operaciones.forEach(o => { if (o.activo) s.add(String(o.activo)); }); return [...s]; }
+function nombreDe(k, v) {
+  if (!v) return '—';
+  const l = k === 'sistema_id' ? D.Sistemas : k === 'robot_id' ? D.Robots : k === 'cuenta_id' ? D.Cuentas : [];
+  const x = l.find(y => String(y.id) === String(v)); return x ? x.nombre : '—';
+}
+function opcionesDe(o, c) {
+  if (o === 'estados') return c.estados.map(v => [v, v]);
+  if (o === 'tipos') return c.tipos.map(v => [v, v]);
+  const l = o === 'sistemas' ? D.Sistemas : o === 'cuentas' ? D.Cuentas : o === 'robots' ? D.Robots : [];
+  return [['', '—']].concat(l.map(x => [x.id, x.nombre]));
+}
+function mesDe(f) { return String(f || '').slice(0, 7); }
+function sumaMes(m, n) { const p = m.split('-').map(Number); const d = new Date(Date.UTC(p[0], p[1] - 1 + n, 1)); return d.toISOString().slice(0, 7); }
+function txtMes(m) { const p = m.split('-'); return MESES[Number(p[1]) - 1] + ' ' + p[0]; }
+function guardaPref(k, v) { try { localStorage.setItem('trad_' + k, v); } catch (e) { } }
+function leePref(k) { try { return localStorage.getItem('trad_' + k) || ''; } catch (e) { return ''; } }
+
+/* Estadísticas de una lista de operaciones (solo cerradas) */
+function calcStats(ops) {
+  const c = ops.filter(o => !abierta(o)).slice().sort((a, b) => (diaOp(a) + ' ' + (a.hora_cierre || a.hora)).localeCompare(diaOp(b) + ' ' + (b.hora_cierre || b.hora)));
+  const s = { n: c.length, gan: 0, per: 0, neto: 0, sumG: 0, sumP: 0, rTot: 0, nR: 0, mejor: null, peor: null, racha: 0, rachaG: 0, dd: 0, curva: [] };
+  let acum = 0, pico = 0, rp = 0, rg = 0;
+  c.forEach(o => {
+    const v = neto(o), r = rDe(o);
+    s.neto += v; acum += v; s.curva.push({ v: acum, o: o });
+    if (v > 0) { s.gan++; s.sumG += v; rg++; rp = 0; } else if (v < 0) { s.per++; s.sumP += v; rp++; rg = 0; }
+    s.racha = Math.max(s.racha, rp); s.rachaG = Math.max(s.rachaG, rg);
+    if (r !== null) { s.rTot += r; s.nR++; }
+    if (!s.mejor || v > neto(s.mejor)) s.mejor = o;
+    if (!s.peor || v < neto(s.peor)) s.peor = o;
+    pico = Math.max(pico, acum); s.dd = Math.min(s.dd, acum - pico);
+  });
+  s.win = s.n ? s.gan / s.n * 100 : 0;
+  s.pf = s.sumP ? s.sumG / Math.abs(s.sumP) : (s.sumG ? Infinity : 0);
+  s.rMed = s.nR ? s.rTot / s.nR : null;
+  s.medG = s.gan ? s.sumG / s.gan : 0; s.medP = s.per ? s.sumP / s.per : 0;
+  return s;
+}
+function fPF(pf) { return pf === Infinity ? '∞' : pf ? String(Math.round(pf * 100) / 100).replace('.', ',') : '—'; }
+function kpisHTML(s, mon) {
+  return `<div class="kpis">
+    <div class="kpi"><b class="${cl(s.neto)}">${sdinero(s.neto, mon)}</b><span>Resultado neto</span></div>
+    <div class="kpi"><b class="${cl(s.rTot)}">${s.nR ? fR(s.rTot) : '—'}</b><span>R total${s.rMed !== null ? ' · media ' + fR(s.rMed) : ''}</span></div>
+    <div class="kpi"><b>${s.n ? fnum(Math.round(s.win * 10) / 10) + ' %' : '—'}</b><span>Acierto (${s.gan} de ${s.n})</span></div>
+    <div class="kpi"><b>${fPF(s.pf)}</b><span>Profit factor</span></div>
+    <div class="kpi"><b class="neg">${s.dd ? dinero(s.dd, mon) : '—'}</b><span>Máx. caída (drawdown)</span></div>
+    <div class="kpi"><b>${s.racha}</b><span>Racha de pérdidas máx.</span></div></div>`;
+}
+
+/* ---------- Operaciones: lista y ficha ---------- */
+function itemOperacion(o) {
+  const v = neto(o), r = rDe(o), mon = monedaOp(o), ab = abierta(o);
+  const c = cuentaDe(o.cuenta_id);
+  const sub = [ff(o.fecha) + (o.hora ? ' ' + o.hora : ''), c ? c.nombre : '', o.sistema_id ? nombreDe('sistema_id', o.sistema_id) : '', o.modo === 'Robot' ? '🤖 ' + (o.robot_id ? nombreDe('robot_id', o.robot_id) : 'Robot') : ''].filter(Boolean).join(' · ');
+  return `<div class="item op" onclick="abrirOp('${o.id}')"><span class="dot ${ab ? 'a' : v > 0 ? 'g' : v < 0 ? 'p' : ''}"></span><div class="grow">
+    <div class="tit">${o.favorito === 'si' ? '⭐ ' : ''}${esc(o.activo || '¿Activo?')} · ${o.direccion === 'Venta' ? '🔻' : '🔺'} ${esc(o.direccion || '')}${o.lotes !== '' && o.lotes != null ? ' · ' + fnum(o.lotes) + ' lotes' : ''}</div>
+    <div class="mut">${esc(sub)}</div>
+    ${ab ? '<span class="tag p">Abierta</span>' : ''}${o.setup ? `<span class="tag a">${esc(o.setup)}</span>` : ''}${o.cumplio ? `<span class="tag ${o.cumplio === 'Sí' ? 'o' : o.cumplio === 'No' ? 'v' : 'p'}">Plan: ${esc(o.cumplio)}</span>` : ''}${o.emocion ? `<span class="tag">${esc(o.emocion)}</span>` : ''}${o.img_antes || o.img_despues ? '<span class="tag">📷</span>' : ''}${o.origen === 'mt5' ? '<span class="tag">MT5</span>' : ''}${o.leccion ? `<div class="prev">💡 ${esc(String(o.leccion).slice(0, 160))}</div>` : ''}</div>
+    <div class="imp ${ab ? '' : cl(v)}">${ab ? '—' : sdinero(v, mon)}<small>${ab ? '' : fR(r)}</small></div></div>`;
+}
+function abrirOp(id) { OPD = id; DIA = null; EPI = null; window.scrollTo(0, 0); render(); }
+function vOperacion(id) {
+  const o = D.Operaciones.find(x => x.id === id);
+  if (!o) { OPD = null; return vDiario(); }
+  const v = neto(o), r = rDe(o), mon = monedaOp(o), ab = abierta(o);
+  const t = (l, val) => val !== '' && val != null ? `<span class="tag">${l}: <b>${esc(val)}</b></span>` : '';
+  let dur = '';
+  if (o.fecha_cierre && o.hora_cierre && o.hora) {
+    const m = (new Date(o.fecha_cierre + 'T' + o.hora_cierre + ':00') - new Date(o.fecha + 'T' + o.hora + ':00')) / 60000;
+    if (m >= 0) dur = m < 60 ? Math.round(m) + ' min' : m < 1440 ? Math.floor(m / 60) + ' h ' + Math.round(m % 60) + ' min' : Math.round(m / 1440 * 10) / 10 + ' días';
+  }
+  const imgBox = (lado, src, tit) => src
+    ? `<div><div class="mut">${tit}</div><div class="kimg" data-src="${esc(src)}" onclick="ampliar(this.dataset.src)" ondragover="event.preventDefault();this.classList.add('sobre')" ondragleave="this.classList.remove('sobre')" ondrop="this.classList.remove('sobre');kDrop(event,'${lado}:${o.id}')"><img src="${esc(src)}" referrerpolicy="no-referrer"><span class="klupa">🔍 Ampliar</span><button class="kcam" onclick="event.stopPropagation();kPanel('${lado}:${o.id}')">📷</button></div></div>`
+    : `<div><div class="mut">${tit}</div><div class="vacImg" onclick="kOpLado='${lado}';kPanel('${lado}:${o.id}')" ondragover="event.preventDefault()" ondrop="kDrop(event,'${lado}:${o.id}')"><b style="font-size:22px">📷</b>Pon la captura<br><small>arrastra, pega o toca</small></div></div>`;
+  let h = `<div class="row sp" style="margin-bottom:8px"><button class="btn sm sec" onclick="OPD=null;render()">← ${vista === 'diario' ? 'Diario' : 'Volver'}</button>
+    <span class="row"><button class="star" onclick="favOp('${o.id}')">${o.favorito === 'si' ? '⭐' : '☆'}</button><button class="btn sm sec" onclick="formOperacion(null,{copia:'${o.id}'})">⧉ Duplicar</button><button class="btn sm" onclick="formOperacion('${o.id}')">✏️ Editar</button></span></div>
+    <div class="card"><h2><span>${esc(o.activo || '¿Activo?')} · ${o.direccion === 'Venta' ? '🔻' : '🔺'} ${esc(o.direccion || '')}</span><span class="grande ${ab ? '' : cl(v)}">${ab ? 'Abierta' : sdinero(v, mon)}</span></h2>
+    <div class="mut">${ff(o.fecha)} ${esc(o.hora || '')}${o.fecha_cierre ? ' → ' + ff(o.fecha_cierre) + ' ' + esc(o.hora_cierre || '') : ''}${dur ? ' · ' + dur : ''} · ${esc(nombreDe('cuenta_id', o.cuenta_id))}</div>
+    <div style="margin-top:6px">${ab ? '' : `<span class="tag ${cl(r) === 'pos' ? 'o' : cl(r) === 'neg' ? 'v' : ''}"><b>${fR(r)}</b></span>`}
+    ${t('Lotes', fnum(o.lotes))}${t('Entrada', fnum(o.entrada))}${t('SL', fnum(o.sl))}${t('TP', fnum(o.tp))}${t('Salida', fnum(o.salida))}
+    ${t('Riesgo (1R)', riesgoOp(o) ? dinero(riesgoOp(o), mon) : '')}${t('Bruto', o.resultado !== '' ? dinero(o.resultado, mon) : '')}${t('Comisión', o.comision !== '' && Number(o.comision) ? dinero(o.comision, mon) : '')}${t('Swap', o.swap !== '' && Number(o.swap) ? dinero(o.swap, mon) : '')}
+    ${t('Marco', o.marco)}${t('Modo', o.modo)}${o.sistema_id ? `<span class="tag a" style="cursor:pointer" onclick="vista='sistemas';DET='${o.sistema_id}';OPD=null;render()">🧭 ${esc(nombreDe('sistema_id', o.sistema_id))}</span>` : ''}
+    ${o.robot_id ? `<span class="tag a" style="cursor:pointer" onclick="vista='robots';DET='${o.robot_id}';OPD=null;render()">🤖 ${esc(nombreDe('robot_id', o.robot_id))}</span>` : ''}${t('Setup', o.setup)}${t('¿Seguí el plan?', o.cumplio)}${t('Cómo me sentía', o.emocion)}${t('Nº de posición MT5', o.ticket)}</div>`;
+  [['errores', '❌ Errores'], ['leccion', '💡 Lección'], ['notas', '📝 Notas']].forEach(b => { if (o[b[0]]) h += `<h3>${b[1]}</h3><div class="txt">${esc(o[b[0]])}</div>`; });
+  h += `<h3>📷 Gráficos</h3><div class="imgs2">${imgBox('opa', o.img_antes, 'Antes de entrar')}${imgBox('opd', o.img_despues, 'Después / resultado')}</div>`;
+  if (o.etiquetas) h += `<div style="margin-top:8px">${String(o.etiquetas).split(',').map(x => x.trim()).filter(Boolean).map(x => `<span class="tag">#${esc(x)}</span>`).join('')}</div>`;
+  h += `</div>`;
+  const dia = D.Dias.find(d => d.fecha === diaOp(o));
+  h += `<div class="card"><h2>🗓️ Ese día <button class="btn sm sec" onclick="abrirDia('${diaOp(o)}')">Ver el día</button></h2>${dia ? `<div class="mut">${esc(dia.animo || '')}</div>${dia.plan ? `<div class="prev">${esc(dia.plan)}</div>` : ''}` : '<div class="vacio">Sin plan ni revisión para ese día.</div>'}</div>`;
+  return h;
+}
+function favOp(id) { const o = D.Operaciones.find(x => x.id === id); o.favorito = o.favorito === 'si' ? '' : 'si'; render(); google.script.run.withFailureHandler(err).guardar('Operaciones', { id, favorito: o.favorito }); }
+function cuentaPorDefecto() {
+  const ult = leePref('cuenta');
+  if (ult && cuentaDe(ult)) return ult;
+  const a = D.Cuentas.find(c => c.estado !== 'Cerrada'); return a ? a.id : '';
+}
+function formOperacion(id, pre) {
+  pre = pre || {};
+  const o = id ? D.Operaciones.find(x => x.id === id) : null;
+  let base = o || { cuenta_id: DF.cuenta || cuentaPorDefecto(), fecha: pre.fecha || D.hoy, hora: new Date().toTimeString().slice(0, 5), estado: 'Cerrada', modo: 'Manual' };
+  if (pre.copia) { const c = D.Operaciones.find(x => x.id === pre.copia); if (c) base = Object.assign({}, c, { id: '', ticket: '', fecha: D.hoy, resultado: '', salida: '', comision: '', swap: '', img_antes: '', img_despues: '', errores: '', leccion: '', notas: '', favorito: '', origen: 'app' }); }
+  const campos = [
+    { k: 'cuenta_id', l: 'Cuenta', t: 'select', o: opcionesDe('cuentas') }, { k: 'estado', l: 'Estado', t: 'select', o: EST('Cerrada', 'Abierta') },
+    { k: 'fecha', l: 'Fecha de entrada', t: 'date' }, { k: 'hora', l: 'Hora de entrada', ph: '10:15' },
+    { k: 'activo', l: 'Activo', req: 1, list: activos() }, { k: 'direccion', l: 'Dirección', t: 'select', o: EST('Compra', 'Venta') },
+    { k: 'lotes', l: 'Lotes', t: 'number' }, { k: 'entrada', l: 'Precio de entrada', t: 'number' }, { k: 'sl', l: 'Stop loss', t: 'number' }, { k: 'tp', l: 'Take profit', t: 'number' },
+    { k: 'salida', l: 'Precio de salida', t: 'number' }, { k: 'fecha_cierre', l: 'Fecha de cierre', t: 'date' }, { k: 'hora_cierre', l: 'Hora de cierre', ph: '11:40' },
+    { k: 'resultado', l: 'Resultado bruto (+ / −)', t: 'number' }, { k: 'comision', l: 'Comisión (en negativo)', t: 'number' }, { k: 'swap', l: 'Swap', t: 'number' },
+    { k: 'riesgo', l: 'Riesgo de esta operación (1R)', t: 'number', ph: 'Si lo dejas vacío, el de la cuenta' },
+    { k: 'modo', l: 'Modo', t: 'select', o: EST('Manual', 'Robot') }, { k: 'sistema_id', l: 'Sistema', t: 'select', o: opcionesDe('sistemas') }, { k: 'robot_id', l: 'Robot (si es de robot)', t: 'select', o: opcionesDe('robots') },
+    { k: 'marco', l: 'Marco temporal', list: MARCOS }, { k: 'setup', l: 'Setup / patrón', ph: 'Ruptura, retroceso, FVG…' },
+    { k: 'cumplio', l: '¿Seguiste tu plan?', t: 'select', o: [['', '—'], ['Sí', '✅ Sí'], ['Parcial', '🟡 A medias'], ['No', '❌ No']] }, { k: 'emocion', l: 'Cómo te sentías', list: EMOCIONES },
+    { k: 'errores', l: '❌ Errores', t: 'textarea' }, { k: 'leccion', l: '💡 Lección que me llevo', t: 'textarea' }, { k: 'notas', l: '📝 Notas', t: 'textarea' },
+    { k: 'etiquetas', l: 'Etiquetas (separadas por comas)', full: 1 }];
+  formulario(o ? 'Editar operación' : 'Nueva operación', campos, base, async x => {
+    if (!o) { x.creado = D.hoy; x.origen = 'app'; }
+    if (x.estado === 'Cerrada' && !x.fecha_cierre) x.fecha_cierre = x.fecha;
+    const rr = rDe(Object.assign({}, x)); x.r = rr === null ? '' : Math.round(rr * 100) / 100;
+    if (x.activo) x.activo = x.activo.toUpperCase();
+    if (x.cuenta_id) guardaPref('cuenta', x.cuenta_id);
+    const res = await guardar('Operaciones', x, '✅ Operación guardada');
+    OPD = res.id; DIA = null; if (vista !== 'diario' && vista !== 'stats') vista = 'diario'; render();
+  }, o ? () => { OPD = null; borrar('Operaciones', o.id); } : null);
+}
+
+/* ---------- Diario ---------- */
+var DF = { cuenta: '', mes: '', modo: '' };
+function opsFiltradas(f) {
+  return D.Operaciones.filter(o => (!f.cuenta || String(o.cuenta_id) === String(f.cuenta)) && (!f.modo || o.modo === f.modo) && (!f.sistema || String(o.sistema_id) === String(f.sistema)));
+}
+function selCuenta(val, fn) {
+  return `<select onchange="${fn}">${[['', '🏦 Todas las cuentas']].concat(D.Cuentas.map(c => [c.id, c.nombre + (c.tipo ? ' · ' + c.tipo : '')])).map(o => `<option value="${esc(o[0])}"${String(o[0]) === String(val) ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`;
+}
+function segModo(val, fn) {
+  return `<span class="seg">${[['', 'Todo'], ['Manual', '✋ Manual'], ['Robot', '🤖 Robot']].map(m => `<button class="${val === m[0] ? 'on' : ''}" onclick="${fn}('${m[0]}')">${m[1]}</button>`).join('')}</span>`;
+}
+function vDiario() {
+  if (!DF.mes) DF.mes = mesDe(D.hoy);
+  const base = opsFiltradas(DF);
+  const delMes = base.filter(o => mesDe(diaOp(o)) === DF.mes);
+  const mon = DF.cuenta ? (cuentaDe(DF.cuenta) || {}).moneda : 'EUR';
+  let h = `<div class="row sp" style="margin-bottom:8px"><b>📓 Diario de trading</b><span class="row"><button class="btn sm sec" onclick="dialogoMT5()">📥 Importar MT5</button><button class="btn sm sec" onclick="abrirDia('${D.hoy}')">📝 Hoy</button><button class="btn sm ac" onclick="formOperacion()">+ Operación</button></span></div>
+    <div class="filtros">${selCuenta(DF.cuenta, "DF.cuenta=this.value;render()")}<span class="mesnav"><button onclick="DF.mes=sumaMes(DF.mes,-1);render()">‹</button><b>${txtMes(DF.mes)}</b><button onclick="DF.mes=sumaMes(DF.mes,1);render()">›</button></span>${segModo(DF.modo, 'modoDiario')}</div>`;
+  h += kpisHTML(calcStats(delMes), mon);
+  // calendario
+  const p = DF.mes.split('-').map(Number), primero = new Date(Date.UTC(p[0], p[1] - 1, 1));
+  const ini = new Date(primero); ini.setUTCDate(1 - ((primero.getUTCDay() + 6) % 7));
+  const porDia = {}; base.forEach(o => { if (abierta(o)) return; const d = diaOp(o); (porDia[d] = porDia[d] || []).push(o); });
+  const notas = {}; D.Dias.forEach(d => notas[d.fecha] = 1);
+  h += `<div class="card"><div class="cal">${DIAS_S.map(d => `<div class="h">${d}</div>`).join('')}<div class="h hs">Semana</div>`;
+  const cur = new Date(ini);
+  for (let w = 0; w < 6; w++) {
+    let semana = 0, nSem = 0, hayMes = false;
+    for (let i = 0; i < 7; i++) {
+      const f = cur.toISOString().slice(0, 10), ops = porDia[f] || [], v = ops.reduce((a, o) => a + neto(o), 0), fuera = mesDe(f) !== DF.mes;
+      if (!fuera) hayMes = true;
+      semana += fuera ? 0 : v; nSem += fuera ? 0 : ops.length;
+      h += `<div class="d ${fuera ? 'fuera' : ''} ${f === D.hoy ? 'hoy' : ''} ${ops.length ? (v > 0 ? 'g' : v < 0 ? 'p' : '') : ''}" onclick="abrirDia('${f}')"><span class="n">${cur.getUTCDate()}</span>${notas[f] ? '<span class="nt">📝</span>' : ''}${ops.length ? `<div class="m ${cl(v)}">${sdinero(v, mon).replace(/,\d\d /, ' ')}</div><div class="c">${ops.length} op.</div>` : ''}</div>`;
+      cur.setUTCDate(cur.getUTCDate() + 1);
+    }
+    h += `<div class="s">${nSem ? `<b class="${cl(semana)}">${sdinero(semana, mon).replace(/,\d\d /, ' ')}</b>${nSem} op.` : ''}</div>`;
+    if (!hayMes && w > 3) break;
+    if (mesDe(cur.toISOString().slice(0, 10)) !== DF.mes && w >= 3) { if (cur.getUTCDate() > 7 || mesDe(cur.toISOString().slice(0, 10)) > DF.mes) break; }
+  }
+  h += `</div></div>`;
+  const abiertas = base.filter(abierta);
+  if (abiertas.length) h += `<div class="card"><h2>🟠 Operaciones abiertas</h2>${abiertas.sort(ordOps).map(itemOperacion).join('')}</div>`;
+  h += `<div class="card"><h2>Operaciones de ${txtMes(DF.mes)} <span class="mut">${delMes.length}</span></h2>${delMes.length ? delMes.sort(ordOps).map(itemOperacion).join('') : '<div class="vacio">Sin operaciones este mes. Pulsa <b>+ Operación</b> o <b>📥 Importar MT5</b>.</div>'}</div>`;
+  return h;
+}
+function modoDiario(m) { DF.modo = m; render(); }
+function abrirDia(f) { DIA = f; OPD = null; EPI = null; if (vista !== 'diario') vista = 'diario'; window.scrollTo(0, 0); render(); }
+function vDia(f) {
+  const d = D.Dias.find(x => x.fecha === f) || {};
+  const ops = D.Operaciones.filter(o => diaOp(o) === f || o.fecha === f).sort(ordOps);
+  const s = calcStats(ops);
+  const dt = new Date(f + 'T12:00:00Z'), nom = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'][dt.getUTCDay()];
+  const otro = n => { const x = new Date(f + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+  let h = `<div class="row sp" style="margin-bottom:8px"><span class="row"><button class="btn sm sec" onclick="DIA=null;render()">← Diario</button><span class="mesnav"><button onclick="abrirDia('${otro(-1)}')">‹</button><b>${nom} ${ff(f)}</b><button onclick="abrirDia('${otro(1)}')">›</button></span></span>
+    <span class="row"><button class="btn sm sec" onclick="formDia('${f}')">✏️ Plan y revisión</button><button class="btn sm ac" onclick="formOperacion(null,{fecha:'${f}'})">+ Operación</button></span></div>`;
+  h += `<div class="card"><h2>🗓️ El día ${d.animo ? `<span class="tag" style="font-size:14px">${esc(d.animo)}</span>` : ''}</h2>
+    ${d.plan ? `<h3>🎯 Plan</h3><div class="txt">${esc(d.plan)}</div>` : ''}${d.revision ? `<h3>🔎 Revisión</h3><div class="txt">${esc(d.revision)}</div>` : ''}${d.nota ? `<h3>📝 Nota</h3><div class="txt">${esc(d.nota)}</div>` : ''}
+    ${!d.plan && !d.revision && !d.nota ? `<div class="vacio">Sin plan ni revisión. <a href="#" onclick="formDia('${f}');return false">Escríbelos</a>: qué buscas hoy, noticias, niveles y, al cerrar, qué tal ha ido.</div>` : ''}</div>`;
+  if (ops.length) h += kpisHTML(s, 'EUR');
+  h += `<div class="card"><h2>Operaciones <span class="mut">${ops.length}</span></h2>${ops.length ? ops.map(itemOperacion).join('') : '<div class="vacio">Ninguna operación este día.</div>'}</div>`;
+  return h;
+}
+function formDia(f) {
+  const d = D.Dias.find(x => x.fecha === f);
+  formulario('Día ' + ff(f), [
+    { k: 'animo', l: 'Cómo estoy hoy', list: ['😀 Muy bien', '🙂 Bien', '😐 Normal', '😕 Regular', '😣 Mal', '😴 Cansado'] },
+    { k: 'plan', l: '🎯 Plan del día (noticias, niveles, qué setups busco, límite de pérdidas…)', t: 'textarea', rows: 6 },
+    { k: 'revision', l: '🔎 Revisión al cerrar (qué hice bien, qué no, qué cambio mañana)', t: 'textarea', rows: 6 },
+    { k: 'nota', l: '📝 Otra nota', t: 'textarea' }
+  ], d || {}, async o => { o.fecha = f; if (!d) o.creado = D.hoy; await guardar('Dias', o, '✅ Día guardado'); DIA = f; render(); }, d ? () => borrar('Dias', d.id) : null);
+}
+
+/* ---------- Estadísticas ---------- */
+var SF = { cuenta: '', periodo: 'todo', modo: '', sistema: '' };
+function vStats() {
+  let ops = opsFiltradas(SF).filter(o => !abierta(o));
+  const hoy = D.hoy, desde = SF.periodo === 'mes' ? hoy.slice(0, 7) + '-01' : SF.periodo === '3m' ? sumaMes(hoy.slice(0, 7), -2) + '-01' : SF.periodo === 'ano' ? hoy.slice(0, 4) + '-01-01' : '';
+  if (desde) ops = ops.filter(o => diaOp(o) >= desde);
+  const mon = SF.cuenta ? (cuentaDe(SF.cuenta) || {}).moneda : 'EUR';
+  const s = calcStats(ops);
+  let h = `<div class="row sp" style="margin-bottom:8px"><b>📈 Estadísticas</b><span class="mut">${s.n} operaciones cerradas</span></div>
+    <div class="filtros">${selCuenta(SF.cuenta, "SF.cuenta=this.value;render()")}
+    <select onchange="SF.periodo=this.value;render()">${[['mes', 'Este mes'], ['3m', 'Últimos 3 meses'], ['ano', 'Este año'], ['todo', 'Todo']].map(o => `<option value="${o[0]}"${SF.periodo === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('')}</select>
+    <select onchange="SF.sistema=this.value;render()">${[['', '🧭 Todos los sistemas']].concat(D.Sistemas.map(x => [x.id, x.nombre])).map(o => `<option value="${esc(o[0])}"${String(SF.sistema) === String(o[0]) ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>
+    ${segModo(SF.modo, 'modoStats')}</div>`;
+  if (!s.n) return h + '<div class="card vacio">No hay operaciones cerradas con estos filtros.</div>';
+  h += kpisHTML(s, mon);
+  h += `<div class="kpis"><div class="kpi"><b class="pos">${dinero(s.medG, mon)}</b><span>Ganancia media</span></div><div class="kpi"><b class="neg">${dinero(s.medP, mon)}</b><span>Pérdida media</span></div>
+    <div class="kpi"><b>${s.medP ? fnum(Math.round(Math.abs(s.medG / s.medP) * 100) / 100) : '—'}</b><span>Ratio ganancia / pérdida</span></div>
+    <div class="kpi"><b class="pos">${s.mejor ? sdinero(neto(s.mejor), mon) : '—'}</b><span>Mejor operación</span></div><div class="kpi"><b class="neg">${s.peor ? sdinero(neto(s.peor), mon) : '—'}</b><span>Peor operación</span></div>
+    <div class="kpi"><b>${s.rachaG}</b><span>Racha de aciertos máx.</span></div></div>`;
+  h += `<div class="card"><h2>Curva de resultados</h2>${grafCurva(s.curva, mon)}</div>`;
+  h += `<div class="card"><h2>Por meses</h2>${grafMeses(ops, mon)}</div>`;
+  const grupos = [
+    ['🧭 Por sistema', o => o.sistema_id ? nombreDe('sistema_id', o.sistema_id) : '(sin sistema)'],
+    ['💱 Por activo', o => o.activo || '—'],
+    ['✋ Manual o robot', o => o.modo === 'Robot' ? '🤖 ' + (o.robot_id ? nombreDe('robot_id', o.robot_id) : 'Robot') : '✋ Manual'],
+    ['📅 Por día de la semana', o => { const d = new Date((o.fecha || diaOp(o)) + 'T12:00:00Z').getUTCDay(); return (d + 6) % 7 + '|' + DIAS_S[(d + 6) % 7]; }],
+    ['🕒 Por hora de entrada', o => o.hora ? String(o.hora).slice(0, 2) + ':00' : '—'],
+    ['🔺 Compra o venta', o => o.direccion || '—'],
+    ['✅ ¿Seguiste el plan?', o => o.cumplio || '(sin anotar)'],
+    ['🧠 Cómo te sentías', o => o.emocion || '(sin anotar)'],
+    ['🏦 Por cuenta', o => nombreDe('cuenta_id', o.cuenta_id)]
+  ];
+  grupos.forEach(g => { if (SF.cuenta && g[0].indexOf('cuenta') >= 0) return; h += tablaGrupo(g[0], ops, g[1], mon); });
+  return h;
+}
+function modoStats(m) { SF.modo = m; render(); }
+function tablaGrupo(tit, ops, fn, mon) {
+  const G = {}; ops.forEach(o => { const k = fn(o); (G[k] = G[k] || []).push(o); });
+  const ks = Object.keys(G);
+  if (ks.length < 2 && /semana|hora|plan|sentías/.test(tit) === false) return '';
+  ks.sort((a, b) => /\|/.test(a) ? a.localeCompare(b) : /:00$/.test(a) ? a.localeCompare(b) : calcStats(G[b]).neto - calcStats(G[a]).neto);
+  return `<div class="card"><h2>${tit}</h2><table class="ts"><tr><th></th><th class="r">Ops</th><th class="r">Acierto</th><th class="r">Neto</th><th class="r">R</th><th class="r">PF</th></tr>${ks.map(k => {
+    const s = calcStats(G[k]);
+    return `<tr><td>${esc(k.replace(/^\d\|/, ''))}</td><td class="r">${s.n}</td><td class="r">${fnum(Math.round(s.win))} %</td><td class="r ${cl(s.neto)}">${sdinero(s.neto, mon)}</td><td class="r ${cl(s.rTot)}">${s.nR ? fR(s.rTot) : '—'}</td><td class="r">${fPF(s.pf)}</td></tr>`;
+  }).join('')}</table></div>`;
+}
+function grafCurva(curva, mon) {
+  if (curva.length < 2) return '<div class="vacio">Hacen falta al menos 2 operaciones.</div>';
+  const W = 600, H = 190, P = 8, vals = [0].concat(curva.map(c => c.v)), mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), rg = (mx - mn) || 1;
+  const X = i => P + i * (W - 2 * P) / (vals.length - 1), Y = v => H - P - (v - mn) * (H - 2 * P) / rg;
+  const pts = vals.map((v, i) => X(i).toFixed(1) + ',' + Y(v).toFixed(1)).join(' ');
+  const ult = vals[vals.length - 1], col = ult >= 0 ? '#10b981' : '#ef4444';
+  return `<svg class="graf" viewBox="0 0 ${W} ${H}"><line x1="${P}" x2="${W - P}" y1="${Y(0)}" y2="${Y(0)}" stroke="#d6d3cc" stroke-dasharray="4 4"/>
+    <polygon points="${X(0)},${Y(0)} ${pts} ${X(vals.length - 1)},${Y(0)}" fill="${col}" opacity=".12"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/>
+    <text x="${W - P}" y="${Math.max(14, Y(ult) - 6)}" text-anchor="end" font-size="13" font-weight="700" fill="${col}">${sdinero(ult, mon)}</text>
+    <text x="${P}" y="${H - 2}" font-size="11" fill="#6b6b70">${ff(diaOp(curva[0].o))}</text><text x="${W - P}" y="${H - 2}" text-anchor="end" font-size="11" fill="#6b6b70">${ff(diaOp(curva[curva.length - 1].o))}</text></svg>`;
+}
+function grafMeses(ops, mon) {
+  const M = {}; ops.forEach(o => { const m = mesDe(diaOp(o)); M[m] = (M[m] || 0) + neto(o); });
+  const ks = Object.keys(M).sort().slice(-12);
+  if (!ks.length) return '';
+  const W = 600, H = 170, P = 18, mx = Math.max.apply(null, ks.map(k => Math.abs(M[k]))) || 1, bw = (W - 2 * P) / ks.length;
+  const y0 = H / 2;
+  return `<svg class="graf" viewBox="0 0 ${W} ${H + 18}"><line x1="${P}" x2="${W - P}" y1="${y0}" y2="${y0}" stroke="#d6d3cc"/>${ks.map((k, i) => {
+    const v = M[k], hh = Math.abs(v) / mx * (H / 2 - 14), x = P + i * bw + bw * .18, w = bw * .64;
+    return `<rect x="${x}" y="${v >= 0 ? y0 - hh : y0}" width="${w}" height="${Math.max(1, hh)}" rx="3" fill="${v >= 0 ? '#10b981' : '#ef4444'}"/>
+      <text x="${x + w / 2}" y="${H + 14}" text-anchor="middle" font-size="11" fill="#6b6b70">${MESES[Number(k.slice(5)) - 1].slice(0, 3)}</text>
+      <text x="${x + w / 2}" y="${v >= 0 ? y0 - hh - 4 : y0 + hh + 12}" text-anchor="middle" font-size="10.5" fill="${v >= 0 ? '#047857' : '#b91c1c'}">${Math.round(v)}</text>`;
+  }).join('')}</svg>`;
+}
+
+/* ---------- Cuentas ---------- */
+function balanceCuenta(c) {
+  const mv = D.Movimientos.filter(m => String(m.cuenta_id) === String(c.id));
+  const dep = mv.filter(m => m.tipo === 'Depósito').reduce((a, m) => a + (Number(m.importe) || 0), 0);
+  const ret = mv.filter(m => m.tipo === 'Retirada').reduce((a, m) => a + (Number(m.importe) || 0), 0);
+  const ops = D.Operaciones.filter(o => String(o.cuenta_id) === String(c.id) && !abierta(o));
+  const res = ops.reduce((a, o) => a + neto(o), 0);
+  return { capital: Number(c.capital) || 0, dep, ret, res, saldo: (Number(c.capital) || 0) + dep - ret + res, ops };
+}
+COL.cuentas.itemExtra = c => { const b = balanceCuenta(c); return `<span class="tag ${cl(b.res) === 'pos' ? 'o' : cl(b.res) === 'neg' ? 'v' : ''}">Saldo ${dinero(b.saldo, c.moneda)}</span><span class="tag">${b.ops.length} op.</span>`; };
+COL.cuentas.extra = c => {
+  const b = balanceCuenta(c), mon = c.moneda, s = calcStats(b.ops);
+  let h = `<div class="card"><h2>💶 Saldo <span class="grande">${dinero(b.saldo, mon)}</span></h2>
+    <span class="tag">Capital inicial: <b>${dinero(b.capital, mon)}</b></span><span class="tag">Depósitos: <b>${dinero(b.dep, mon)}</b></span><span class="tag">Retiradas: <b>${dinero(b.ret, mon)}</b></span>
+    <span class="tag ${cl(b.res) === 'pos' ? 'o' : cl(b.res) === 'neg' ? 'v' : ''}">Trading: <b>${sdinero(b.res, mon)}</b>${b.capital ? ' (' + fnum(Math.round(b.res / b.capital * 1000) / 10) + ' %)' : ''}</span></div>`;
+  if (c.tipo === 'Fondeo') h += fondeoHTML(c, b);
+  h += kpisHTML(s, mon);
+  if (s.n > 1) h += `<div class="card"><h2>Curva de la cuenta</h2>${grafCurva(s.curva, mon)}</div>`;
+  const mv = D.Movimientos.filter(m => String(m.cuenta_id) === String(c.id)).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+  h += `<div class="card"><h2>🏧 Depósitos y retiradas <button class="btn sm" onclick="formMovimiento('${c.id}')">+ Movimiento</button></h2>${mv.length ? `<table class="ts">${mv.map(m => `<tr class="cl" onclick="formMovimiento('${c.id}','${m.id}')"><td>${ff(m.fecha)}</td><td>${esc(m.tipo)}</td><td class="r ${m.tipo === 'Retirada' || m.tipo === 'Pago de fondeo' ? 'neg' : 'pos'}">${dinero(m.importe, mon)}</td><td class="mut">${esc(m.notas || '')}</td></tr>`).join('')}</table>` : '<div class="vacio">Sin movimientos.</div>'}</div>`;
+  const ult = b.ops.slice().sort(ordOps).slice(0, 10);
+  h += `<div class="card"><h2>📓 Últimas operaciones <span class="row"><button class="btn sm sec" onclick="DF.cuenta='${c.id}';ir('diario')">Ver en el diario</button><button class="btn sm sec" onclick="dialogoMT5('${c.id}')">📥 Importar MT5</button></span></h2>${ult.length ? ult.map(itemOperacion).join('') : '<div class="vacio">Sin operaciones todavía.</div>'}</div>`;
+  return h;
+};
+function fondeoHTML(c, b) {
+  const cap = b.capital || 0, mon = c.moneda;
+  if (!cap) return `<div class="card"><h2>🎯 Fondeo</h2><div class="vacio">Pon el capital inicial de la cuenta para ver el objetivo y los límites.</div></div>`;
+  const obj = cap * (Number(c.objetivo_pct) || 0) / 100, lDia = cap * (Number(c.dd_diario_pct) || 0) / 100, lTot = cap * (Number(c.dd_total_pct) || 0) / 100;
+  const porDia = {}; b.ops.forEach(o => { const d = diaOp(o); porDia[d] = (porDia[d] || 0) + neto(o); });
+  const peorDia = Math.min(0, ...Object.values(porDia));
+  const hoyV = porDia[D.hoy] || 0;
+  let acum = 0, minAc = 0; b.ops.slice().sort((x, y) => (diaOp(x) + x.hora).localeCompare(diaOp(y) + y.hora)).forEach(o => { acum += neto(o); minAc = Math.min(minAc, acum); });
+  const barra = (v, lim, mal) => `<div class="barra"><i class="${mal ? 'mal' : ''}" style="width:${Math.max(0, Math.min(100, lim ? v / lim * 100 : 0))}%"></i></div>`;
+  let h = `<div class="card"><h2>🎯 Fondeo ${c.prop_firm ? '· ' + esc(c.prop_firm) : ''} ${c.fase ? `<span class="tag a">${esc(c.fase)}</span>` : ''}</h2>`;
+  if (obj) h += `<div class="row sp"><b>Objetivo de beneficio</b><span>${sdinero(b.res, mon)} de ${dinero(obj, mon)}</span></div>${barra(b.res, obj)}<div class="mut">${b.res >= obj ? '✅ ¡Objetivo conseguido!' : 'Te faltan ' + dinero(obj - b.res, mon)}</div>`;
+  if (lDia) h += `<div class="row sp" style="margin-top:10px"><b>Pérdida diaria (máx. ${dinero(lDia, mon)})</b><span>Hoy ${sdinero(hoyV, mon)} · peor día ${dinero(peorDia, mon)}</span></div>${barra(-Math.min(0, hoyV), lDia, true)}<div class="mut">${-hoyV >= lDia ? '⛔ Has llegado al límite diario' : 'Hoy aún puedes perder ' + dinero(lDia + Math.min(0, hoyV), mon) + ' antes del límite'}</div>`;
+  if (lTot) h += `<div class="row sp" style="margin-top:10px"><b>Pérdida total (máx. ${dinero(lTot, mon)})</b><span>Peor momento ${dinero(minAc, mon)}</span></div>${barra(-Math.min(0, b.res), lTot, true)}<div class="mut">${-b.res >= lTot ? '⛔ Límite total superado' : 'Margen hasta el límite: ' + dinero(lTot + Math.min(0, b.res), mon)}</div>`;
+  if (!obj && !lDia && !lTot) h += '<div class="vacio">Pon en la cuenta el % de objetivo y de pérdida diaria y total.</div>';
+  return h + '<p class="mut" style="margin-top:8px">Calculado con las operaciones cerradas apuntadas o importadas (sin contar las abiertas).</p></div>';
+}
+function formMovimiento(cid, id) {
+  const m = id ? D.Movimientos.find(x => x.id === id) : null;
+  formulario(m ? 'Editar movimiento' : 'Nuevo movimiento', [{ k: 'fecha', l: 'Fecha', t: 'date', d: D.hoy }, { k: 'tipo', l: 'Tipo', t: 'select', o: EST('Depósito', 'Retirada', 'Pago de fondeo', 'Reembolso de fondeo') },
+    { k: 'importe', l: 'Importe (en positivo)', t: 'number', req: 1 }, { k: 'notas', l: 'Notas', full: 1 }], m || {}, o => { o.cuenta_id = cid; o.importe = Math.abs(Number(o.importe) || 0); guardar('Movimientos', o); }, m ? () => borrar('Movimientos', m.id) : null);
+}
+
+/* ---------- Sistemas ---------- */
+var CHK = {};
+COL.sistemas.itemExtra = x => { const n = D.Operaciones.filter(o => String(o.sistema_id) === String(x.id) && !abierta(o)); if (!n.length) return ''; const s = calcStats(n); return `<span class="tag">${s.n} op.</span><span class="tag ${s.neto > 0 ? 'o' : s.neto < 0 ? 'v' : ''}">${fnum(Math.round(s.win))} % · PF ${fPF(s.pf)}</span>`; };
+COL.sistemas.extra = x => {
+  let h = '';
+  const L = String(x.checklist || '').split('\n').map(l => l.replace(/^\s{0,}[-*•]?\s{0,}(\[[ xX]?\])?\s{0,}/, '').trim()).filter(Boolean);
+  if (L.length) {
+    const st = CHK[x.id] = CHK[x.id] || {};
+    const hechos = L.filter((l, i) => st[i]).length;
+    h += `<div class="card"><h2>✅ Checklist antes de operar <span class="row"><span class="tag ${hechos === L.length ? 'o' : ''}">${hechos} / ${L.length}</span><button class="btn sm sec" onclick="CHK['${x.id}']={};render()">↺ Reiniciar</button></span></h2>
+      ${L.map((l, i) => `<label class="chk ${st[i] ? 'on' : ''}"><input type="checkbox" ${st[i] ? 'checked' : ''} onchange="CHK['${x.id}'][${i}]=this.checked;render()"><span>${esc(l)}</span></label>`).join('')}
+      ${hechos === L.length ? '<div class="mut" style="margin-top:8px">✅ Todo en orden: puedes entrar.</div>' : ''}</div>`;
+  }
+  const ops = D.Operaciones.filter(o => String(o.sistema_id) === String(x.id));
+  const s = calcStats(ops);
+  h += `<div class="card"><h2>📊 Resultados con este sistema <button class="btn sm sec" onclick="SF.sistema='${x.id}';ir('stats')">Ver estadísticas</button></h2>${s.n ? kpisHTML(s, 'EUR') + ops.sort(ordOps).slice(0, 8).map(itemOperacion).join('') : '<div class="vacio">Aún no hay operaciones con este sistema. Elígelo al apuntar una operación.</div>'}</div>`;
+  const rbs = D.Robots.filter(r => String(r.sistema_id) === String(x.id));
+  if (rbs.length) h += `<div class="card"><h2>🤖 Robots de este sistema</h2>${rbs.map(r => itemHTML('robots', r)).join('')}</div>`;
+  return h;
+};
+
+/* ---------- Robots y pruebas ---------- */
+const TIPOS_PRUEBA = ['Backtest', 'Optimización', 'Walk-forward (in-sample)', 'Walk-forward (out-of-sample)', 'Forward en demo', 'Real'];
+COL.robots.itemExtra = x => { const p = D.Pruebas.filter(y => String(y.robot_id) === String(x.id)); return p.length ? `<span class="tag">🧪 ${p.length} prueba${p.length > 1 ? 's' : ''}</span>` : ''; };
+COL.robots.extra = x => {
+  const pr = D.Pruebas.filter(p => String(p.robot_id) === String(x.id)).sort((a, b) => String(b.fecha || b.creado).localeCompare(String(a.fecha || a.creado)));
+  let h = `<div class="card"><h2>📎 Archivo <button class="btn sm sec" onclick="subirArchivoRobot('${x.id}')">📎 Subir .mq5 / .ex5 / .set</button></h2>${x.archivo ? `<a target="_blank" href="${esc(url(x.archivo))}">Abrir el archivo ↗</a>` : '<div class="vacio">Sin archivo. Súbelo y quedará guardado en tu Drive.</div>'}</div>`;
+  h += `<div class="card"><h2>🧪 Backtests y walk-forward <button class="btn sm" onclick="formPrueba('${x.id}')">+ Prueba</button></h2>`;
+  if (pr.length) {
+    h += `<div style="overflow-x:auto"><table class="ts"><tr><th>Tipo</th><th>Periodo</th><th class="r">Ops</th><th class="r">PF</th><th class="r">DD</th><th class="r">Acierto</th><th class="r">Beneficio</th><th></th></tr>${pr.map(p => `<tr class="cl" onclick="formPrueba('${x.id}','${p.id}')"><td><b>${esc(String(p.tipo || '').replace('Walk-forward (in-sample)', 'WF in-sample').replace('Walk-forward (out-of-sample)', 'WF out-of-sample'))}</b><div class="mut">${ff(p.fecha)}${p.simbolo ? ' · ' + esc(p.simbolo) : ''}${p.marco ? ' ' + esc(p.marco) : ''}</div></td><td class="mut">${p.desde ? ff(p.desde) : ''}${p.hasta ? ' → ' + ff(p.hasta) : ''}</td><td class="r">${esc(p.operaciones)}</td><td class="r"><b>${fnum(p.pf)}</b></td><td class="r neg">${p.dd_pct !== '' ? fnum(p.dd_pct) + ' %' : ''}</td><td class="r">${p.win_pct !== '' ? fnum(p.win_pct) + ' %' : ''}</td><td class="r ${cl(p.beneficio)}">${p.beneficio !== '' ? dinero(p.beneficio) : ''}</td><td>${p.img ? `<button class="btn sm sec" onclick="event.stopPropagation();ampliar('${esc(p.img)}')">📷</button>` : `<button class="btn sm sec" title="Poner captura" onclick="event.stopPropagation();kPanel('pru:${p.id}')">＋📷</button>`}</td></tr>${p.conclusion ? `<tr><td colspan="8" class="mut" style="border-top:0;padding-top:0">💬 ${esc(p.conclusion)}</td></tr>` : ''}`).join('')}</table></div>`;
+    const ins = pr.filter(p => /in-sample/.test(p.tipo) && Number(p.pf)), oos = pr.filter(p => /out-of-sample/.test(p.tipo) && Number(p.pf));
+    if (ins.length && oos.length) {
+      const mi = ins.reduce((a, p) => a + Number(p.pf), 0) / ins.length, mo = oos.reduce((a, p) => a + Number(p.pf), 0) / oos.length;
+      h += `<div class="mut" style="margin-top:8px">📐 Walk-forward: PF medio in-sample <b>${fnum(Math.round(mi * 100) / 100)}</b> · out-of-sample <b>${fnum(Math.round(mo * 100) / 100)}</b> → conserva el <b>${Math.round(mo / mi * 100)} %</b>${mo / mi >= .5 ? ' ✅' : ' ⚠️ (posible sobreoptimización)'}.</div>`;
+    }
+  } else h += '<div class="vacio">Apunta aquí cada backtest, optimización y ventana de walk-forward para ver si el robot aguanta fuera de muestra.</div>';
+  h += `</div>`;
+  const ops = D.Operaciones.filter(o => String(o.robot_id) === String(x.id));
+  const s = calcStats(ops);
+  h += `<div class="card"><h2>📓 Resultados reales y en demo</h2>${s.n ? kpisHTML(s, 'EUR') + ops.sort(ordOps).slice(0, 8).map(itemOperacion).join('') : '<div class="vacio">Cuando el robot opere, elige este robot en las operaciones (o al importar de MT5) para comparar con el backtest.</div>'}</div>`;
+  return h;
+};
+function formPrueba(rid, id) {
+  const p = id ? D.Pruebas.find(x => x.id === id) : null, r = D.Robots.find(x => x.id === rid) || {};
+  formulario(p ? 'Editar prueba' : 'Nueva prueba de ' + (r.nombre || 'robot'), [
+    { k: 'tipo', l: 'Tipo', t: 'select', o: EST(...TIPOS_PRUEBA) }, { k: 'fecha', l: 'Fecha de la prueba', t: 'date', d: D.hoy },
+    { k: 'desde', l: 'Periodo desde', t: 'date' }, { k: 'hasta', l: 'Periodo hasta', t: 'date' },
+    { k: 'simbolo', l: 'Símbolo', list: activos(), d: r.simbolo || '' }, { k: 'marco', l: 'Marco', list: MARCOS, d: r.marco || '' },
+    { k: 'modelado', l: 'Modelado', list: ['Cada tick basado en ticks reales', 'Cada tick', 'OHLC en M1', 'Solo precios de apertura'] }, { k: 'deposito', l: 'Depósito inicial', t: 'number' },
+    { k: 'beneficio', l: 'Beneficio neto', t: 'number' }, { k: 'pf', l: 'Profit factor', t: 'number' }, { k: 'dd_pct', l: 'Drawdown máx. (%)', t: 'number' }, { k: 'operaciones', l: 'Nº de operaciones', t: 'number' },
+    { k: 'win_pct', l: 'Acierto (%)', t: 'number' }, { k: 'sharpe', l: 'Sharpe', t: 'number' }, { k: 'recovery', l: 'Factor de recuperación', t: 'number' },
+    { k: 'parametros', l: 'Parámetros usados', t: 'textarea', mono: 1, rows: 5 }, { k: 'conclusion', l: 'Conclusión', t: 'textarea' }
+  ], p || {}, o => { o.robot_id = rid; if (!p) o.creado = D.hoy; guardar('Pruebas', o, '✅ Prueba guardada'); }, p ? () => borrar('Pruebas', p.id) : null);
+}
+function subirArchivoRobot(rid) {
+  const i = document.createElement('input'); i.type = 'file';
+  i.onchange = () => {
+    const f = i.files[0]; if (!f) return;
+    if (f.size > 20 * 1024 * 1024) { toast('Archivo demasiado grande (máx. 20 MB)'); return; }
+    toast('📤 Subiendo ' + f.name + '…');
+    const rd = new FileReader();
+    rd.onload = async () => { const b64 = String(rd.result).split(',')[1]; const u = await api('subirArchivo', f.name, f.type || 'application/octet-stream', b64); await guardar('Robots', { id: rid, archivo: u }, '📎 Archivo guardado'); };
+    rd.readAsDataURL(f);
+  };
+  i.click();
+}
+
+/* ---------- 📥 Importar historial de MetaTrader 5 ---------- */
+var MT5 = null;
+function dialogoMT5(cid) {
+  MT5 = { cuenta: cid || DF.cuenta || cuentaPorDefecto(), ops: [], cuentaInforme: '' };
+  $('#modal').innerHTML = `<div class="ov" onclick="if(event.target===this)cerrar()"><div class="modal"><h2 style="margin:0 0 6px">📥 Importar de MetaTrader 5</h2>
+    <ol class="mut" style="padding-left:18px;line-height:1.6;margin:4px 0 10px"><li>En MT5 abre <b>Caja de herramientas › Historial</b>, elige el periodo (botón derecho › <i>Todo el historial</i> o personalizado).</li><li>Botón derecho › <b>Informe</b> › <b>HTML</b> y guárdalo.</li><li>Elige aquí ese archivo. Las operaciones que ya estén se actualizan, no se duplican, y tus notas y capturas se respetan.</li></ol>
+    <label class="f">Cuenta</label><select id="mtC">${opcionesDe('cuentas').map(o => `<option value="${esc(o[0])}"${String(o[0]) === String(MT5.cuenta) ? ' selected' : ''}>${esc(o[0] ? o[1] : '— Elige la cuenta —')}</option>`).join('')}</select>
+    <label class="f">Informe de MT5 (.html)</label><input type="file" id="mtF" accept=".html,.htm">
+    <div id="mtP" class="mut" style="margin-top:10px"></div>
+    <div class="row sp" style="margin-top:14px"><button class="btn sm sec" onclick="cerrar();formItem('cuentas')">+ Nueva cuenta</button><div class="row"><button class="btn sec" onclick="cerrar()">Cancelar</button><button class="btn ac" id="mtOk" onclick="hacerMT5()" disabled>📥 Importar</button></div></div></div></div>`;
+  $('#mtC').onchange = function () { MT5.cuenta = this.value; };
+  $('#mtF').onchange = function () {
+    const f = this.files[0]; if (!f) return;
+    $('#mtP').textContent = '⏳ Leyendo el informe…';
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const r = leerInformeMT5(rd.result);
+        MT5.ops = r.ops; MT5.cuentaInforme = r.cuenta;
+        if (r.cuenta) { const c = D.Cuentas.find(x => String(x.numero).trim() === r.cuenta); if (c) { MT5.cuenta = c.id; $('#mtC').value = c.id; } }
+        if (!r.ops.length) { $('#mtP').innerHTML = '⚠️ No encuentro operaciones en ese archivo. ¿Es el informe <b>HTML</b> del <b>Historial</b> de MT5?'; $('#mtOk').disabled = true; return; }
+        const tot = r.ops.reduce((a, o) => a + neto(o), 0), fs = r.ops.map(o => o.fecha).sort();
+        const ya = D.Operaciones.filter(o => String(o.cuenta_id) === String(MT5.cuenta) && r.ops.some(x => String(x.ticket) === String(o.ticket))).length;
+        $('#mtP').innerHTML = `✅ <b>${r.ops.length}</b> operaciones del ${ff(fs[0])} al ${ff(fs[fs.length - 1])}${r.cuenta ? ' · cuenta nº ' + esc(r.cuenta) : ''}<br>Resultado neto: <b class="${cl(tot)}">${sdinero(tot)}</b>${ya ? `<br>${ya} ya estaban (se actualizan).` : ''}`;
+        $('#mtOk').disabled = false;
+      } catch (e) { $('#mtP').textContent = '⚠️ No he podido leer el archivo: ' + e.message; }
+    };
+    rd.readAsArrayBuffer(f);
+  };
+}
+function textoInforme(buf) {
+  const b = new Uint8Array(buf);
+  if (b[0] === 0xFF && b[1] === 0xFE) return new TextDecoder('utf-16le').decode(buf);
+  if (b[0] === 0xFE && b[1] === 0xFF) return new TextDecoder('utf-16be').decode(buf);
+  let ceros = 0; for (let i = 1; i < Math.min(b.length, 400); i += 2) if (b[i] === 0) ceros++;
+  if (ceros > 50) return new TextDecoder('utf-16le').decode(buf);
+  return new TextDecoder('utf-8').decode(buf);
+}
+function leerInformeMT5(buf) {
+  const txt = typeof buf === 'string' ? buf : textoInforme(buf);
+  const doc = new DOMParser().parseFromString(txt, 'text/html');
+  const RX_FECHA = /^(\d{4})\.(\d{2})\.(\d{2})(?:\s+(\d{2}):(\d{2})(?::\d{2})?)?$/;
+  const numMT = s => { s = String(s || '').replace(/\s| /g, ''); if (!s) return ''; const n = Number(s.replace(',', '.')); return isNaN(n) ? '' : n; };
+  const fecha = s => { const m = String(s || '').trim().match(RX_FECHA); return m ? { f: m[1] + '-' + m[2] + '-' + m[3], h: m[4] ? m[4] + ':' + m[5] : '' } : null; };
+  let cuenta = '';
+  const m = (doc.body ? doc.body.textContent : txt).match(/(?:Account|Cuenta|Conta|Konto)\s*:?\s*(\d{4,})/i);
+  if (m) cuenta = m[1];
+  const filas = [...doc.querySelectorAll('tr')];
+  let seccion = '', haySeccion = false;
+  const ops = [], vistos = {};
+  filas.forEach(tr => {
+    const cel = [...tr.querySelectorAll('td,th')].filter(td => !/\bhidden\b/.test(td.className || '') && td.style.display !== 'none').map(td => td.textContent.trim());
+    const unico = cel.filter(Boolean);
+    if (unico.length === 1) {
+      const t = unico[0].toLowerCase();
+      if (/^(positions|posiciones|posições|positionen)$/.test(t)) { seccion = 'pos'; haySeccion = true; return; }
+      if (/^(orders|órdenes|ordenes|ordens|aufträge|deals|transacciones|ofertas|negócios|trades|resultados|results)$/.test(t)) { seccion = 'otra'; return; }
+    }
+    if (haySeccion && seccion !== 'pos') return;
+    const it = cel.findIndex(c => /^(buy|sell|compra|venta)$/i.test(c));
+    if (it < 3) return;
+    const ab = fecha(cel[it - 3]);
+    if (!ab) return;
+    const j = cel.findIndex((c, k) => k > it && fecha(c));
+    if (j < 0) return;
+    const ce = fecha(cel[j]);
+    const ticket = String(cel[it - 2]).replace(/\D/g, '');
+    if (!ticket || vistos[ticket]) return;
+    vistos[ticket] = 1;
+    ops.push({
+      ticket: ticket, activo: String(cel[it - 1]).toUpperCase(), direccion: /^(buy|compra)$/i.test(cel[it]) ? 'Compra' : 'Venta',
+      lotes: numMT(String(cel[it + 1]).split('/')[0]), entrada: numMT(cel[it + 2]), sl: numMT(cel[j - 2]), tp: numMT(cel[j - 1]),
+      fecha: ab.f, hora: ab.h, fecha_cierre: ce.f, hora_cierre: ce.h, salida: numMT(cel[j + 1]),
+      comision: numMT(cel[j + 2]) || 0, swap: numMT(cel[j + 3]) || 0, resultado: numMT(cel[j + 4]) || 0, estado: 'Cerrada'
+    });
+  });
+  return { ops, cuenta };
+}
+async function hacerMT5() {
+  if (!MT5 || !MT5.ops.length) return;
+  MT5.cuenta = $('#mtC').value;
+  if (!MT5.cuenta) { toast('Elige la cuenta'); return; }
+  const c = cuentaDe(MT5.cuenta);
+  if (MT5.cuentaInforme && c && !c.numero) api('guardar', 'Cuentas', { id: c.id, numero: MT5.cuentaInforme });
+  const lista = MT5.ops.map(o => { const x = Object.assign({}, o); const rr = riesgoOp(Object.assign({ cuenta_id: MT5.cuenta }, x)); x.r = rr ? Math.round(neto(x) / rr * 100) / 100 : ''; return x; });
+  cerrar(); toast('📥 Importando ' + lista.length + ' operaciones…');
+  const r = await api('importarOperaciones', MT5.cuenta, lista);
+  guardaPref('cuenta', MT5.cuenta);
+  await recargar();
+  toast(`✅ ${r.nuevas} nuevas${r.actualizadas ? ' · ' + r.actualizadas + ' actualizadas' : ''}`);
+  DF.cuenta = MT5.cuenta; const fs = lista.map(o => o.fecha_cierre || o.fecha).sort(); DF.mes = mesDe(fs[fs.length - 1]); ir('diario');
+}
+
+/* ---------- Inicio ---------- */
+function vInicio() {
+  let h = `<input class="buscar" id="qg" placeholder="🔍 Buscar en todo: operaciones, sistemas, robots, conceptos…" value="${esc(QG)}" oninput="QG=this.value;clearTimeout(window._q);window._q=setTimeout(()=>{render();const i=$('#qg');i.focus();i.setSelectionRange(i.value.length,i.value.length)},250)">`;
+  if (QG.trim().length >= 2) return h + resultadosGlobales(QG.trim().toLowerCase());
+  const mes = mesDe(D.hoy), delMes = D.Operaciones.filter(o => !abierta(o) && mesDe(diaOp(o)) === mes), s = calcStats(delMes);
+  h += `<div class="row sp" style="margin:4px 2px 6px"><b style="text-transform:capitalize">${txtMes(mes)}</b><a href="#" onclick="DF.mes='${mes}';DF.cuenta='';ir('diario');return false">Ver el diario →</a></div>`;
+  h += kpisHTML(s, 'EUR');
+  h += `<div class="card"><h2>➕ Añadir rápido</h2><div class="row"><button class="btn sm ac" onclick="formOperacion()">📓 Operación</button><button class="btn sm ac" onclick="dialogoMT5()">📥 Importar MT5</button><button class="btn sm ac" onclick="abrirDia('${D.hoy}')">📝 Plan / revisión de hoy</button>
+    <button class="btn sm sec" onclick="formEpisodio('traders')">🎬 Vídeo de trading</button>${['sistemas', 'robots', 'conceptos', 'ideas', 'cursos', 'cuentas', 'traders'].map(k => `<button class="btn sm sec" onclick="formItem('${k}')">${COL[k].ic} ${COL[k].uno}</button>`).join('')}
+    ${Object.keys(COL).filter(k => COL[k].sec).map(k => `<button class="btn sm sec" onclick="formItem('${k}')">${esc(COL[k].ic)} ${esc(COL[k].n)}</button>`).join('')}</div></div>`;
+  const ab = D.Operaciones.filter(abierta);
+  if (ab.length) h += `<div class="card"><h2>🟠 Operaciones abiertas</h2>${ab.sort(ordOps).map(itemOperacion).join('')}</div>`;
+  const dHoy = D.Dias.find(d => d.fecha === D.hoy);
+  h += `<div class="card"><h2>🎯 Hoy <button class="btn sm sec" onclick="abrirDia('${D.hoy}')">${dHoy ? 'Abrir' : '✏️ Escribir el plan'}</button></h2>${dHoy && dHoy.plan ? `<div class="txt">${esc(dHoy.plan)}</div>` : '<div class="vacio">Antes de operar: qué buscas hoy, noticias importantes y tu límite de pérdidas.</div>'}</div>`;
+  const ctas = D.Cuentas.filter(c => c.estado !== 'Cerrada');
+  if (ctas.length) h += `<div class="card"><h2>🏦 Cuentas</h2>${ctas.map(c => itemHTML('cuentas', c)).join('')}</div>`;
+  const rbs = D.Robots.filter(r => r.estado === 'Demo' || r.estado === 'Real');
+  if (rbs.length) h += `<div class="card"><h2>🤖 Robots operando</h2>${rbs.map(r => itemHTML('robots', r)).join('')}</div>`;
+  const sis = D.Sistemas.filter(x => x.estado === 'Operativo' || x.estado === 'En prueba');
+  if (sis.length) h += `<div class="card"><h2>🧭 Sistemas en uso</h2>${sis.map(x => itemHTML('sistemas', x)).join('')}</div>`;
+  const ult = D.Operaciones.slice().sort(ordOps).slice(0, 6);
+  if (ult.length) h += `<div class="card"><h2>📓 Últimas operaciones</h2>${ult.map(itemOperacion).join('')}</div>`;
+  const favs = [];
+  Object.keys(COL).forEach(k => datos(k).filter(x => x.favorito === 'si').forEach(x => favs.push([k, x])));
+  if (favs.length) h += `<div class="card"><h2>⭐ Favoritos</h2>${favs.map(f => itemHTML(f[0], f[1], true)).join('')}</div>`;
+  const rec = []; Object.keys(COL).forEach(k => datos(k).forEach(x => rec.push([k, x])));
+  rec.sort((a, b) => String(b[1].creado).localeCompare(String(a[1].creado)));
+  if (rec.length) h += `<div class="card"><h2>🕒 Últimos añadidos</h2>${rec.slice(0, 6).map(f => itemHTML(f[0], f[1], true)).join('')}</div>`;
+  h += cardPrompts();
+  h += `<div class="card"><h2>✨ IA (Gemini) <button class="btn sm sec" onclick="ajustesIA()">⚙️ Ajustes</button></h2><div class="mut">${D.tieneClave ? '✅ Conectada: rellena los enlaces y resume los vídeos de trading (con sus reglas operativas).' : 'Sin configurar. Pon tu clave gratuita de Gemini para rellenar enlaces y resumir vídeos automáticamente.'}</div></div>`;
+  return h;
+}
+
+/* ================= Arranque ================= */
+try { if (MODO !== 'normal') document.body.classList.add(MODO); } catch (e) { }
+render();
+recargar();
+
+</script>
+</body>
+</html>
