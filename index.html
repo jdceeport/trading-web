@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<script>/*build:1797358111*/(function(){try{var B="1797358111";fetch(location.pathname,{cache:"no-cache"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*build:(\d+)\*\//);if(m&&m[1]!==B&&sessionStorage.getItem("tr_rec")!==m[1]){sessionStorage.setItem("tr_rec",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<script>/*build:1797358167*/(function(){try{var B="1797358167";fetch(location.pathname,{cache:"no-cache"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/\/\*build:(\d+)\*\//);if(m&&m[1]!==B&&sessionStorage.getItem("tr_rec")!==m[1]){sessionStorage.setItem("tr_rec",m[1]);location.reload()}}).catch(function(){})}catch(e){}})();</script>
 <meta charset="utf-8">
 <title>Mi Trading</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
@@ -597,11 +597,27 @@ function temaDespues(d, u, conInvitado) {
   const caja = document.createElement('div'); caja.className = 'mut'; caja.id = 'temaIA'; caja.style.marginTop = '4px';
   caja.textContent = '\u23f3 Gemini est\u00e1 proponiendo el tema\u2026'; p.appendChild(caja);
   api('temaEnlace', d.titulo, d.canal || '', d.descripcion || '').then(t => {
-    if (!$('#f_url') || $('#f_url').value.trim() !== u) return;
+    if (!$('#f_url') || $('#f_url').value.trim() !== u) { if (t.tema) temaTarde(u, t, conInvitado, 0); return; }   // ya guardado: se pone en la ficha
     const el = $('#f_tema'); if (el && t.tema && !el.value.trim()) el.value = t.tema;
     const iv = $('#f_invitado'); if (conInvitado && iv && t.invitado && !iv.value.trim()) iv.value = t.invitado;
     const c = $('#temaIA'); if (c) c.innerHTML = t.tema ? 'Tema propuesto: <b>' + esc(t.tema) + '</b>' : '\u26a0\ufe0f Gemini no ha propuesto tema ahora: ponlo t\u00fa si quieres.';
   }).catch(() => { const c = $('#temaIA'); if (c) c.textContent = '\u26a0\ufe0f Gemini no ha propuesto tema ahora: ponlo t\u00fa si quieres.'; });
+}
+/* El tema llegó cuando el formulario ya estaba guardado: se pone en la ficha con ese enlace (si sigue sin tema) */
+function temaTarde(u, t, conInvitado, intento) {
+  let hoja = null, x = null;
+  for (const h of Object.keys(D)) {
+    if (!Array.isArray(D[h])) continue;
+    const y = D[h].find(r => r && String(r.url || '').trim() === u && 'tema' in r);
+    if (y) { hoja = h; x = y; break; }
+  }
+  if (!x) { if (intento < 4) setTimeout(() => temaTarde(u, t, conInvitado, intento + 1), 4000); return; }   // aún guardándose
+  if (String(x.tema || '').trim()) return;                    // ya tiene tema: no se toca
+  const o = { id: x.id, tema: t.tema };
+  if (conInvitado && t.invitado && 'invitado' in x && !String(x.invitado || '').trim()) o.invitado = t.invitado;
+  const nuevo = temas('general').indexOf(t.tema) < 0;
+  (nuevo ? api('guardar', 'Temas', { ambito: 'general', nombre: t.tema, orden: temas('general').length + 1 }) : Promise.resolve())
+    .then(() => guardar(hoja, o, '\ud83c\udff7\ufe0f Tema puesto por Gemini: ' + t.tema)).catch(() => {});
 }
 function diagHTML(d) {
   const L = d.diag || []; if (!L.length) return '';
